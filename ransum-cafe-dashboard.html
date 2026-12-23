@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Ransum Cafe — Dashboard HPP & Keuangan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --outer:#e8eae9;
+  --shell:#ffffff;
+  --panel:#ffffff;
+  --canvas:#f6f7f6;
+  --soft:#f1f3f2;
+  --soft2:#e7ecea;
+  --ink:#141716;
+  --muted:#7c827f;
+  --line:#e8ecea;
+  --teal:#0d3b33;
+  --teal-2:#155e52;
+  --teal-soft:#d9eae6;
+  --teal-mid:#6fa097;
+  --teal-pale:#c5dcd7;
+  --badge-green-bg:#e4f3ea;
+  --badge-green-tx:#1d7a46;
+  --badge-red-bg:#fdecec;
+  --badge-red-tx:#b93838;
+  --dark-table:#111514;
+  --radius-xl:22px;
+  --radius-lg:16px;
+  --radius-md:12px;
+}
+body{
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--outer);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:18px;
+}
+.app{
+  display:flex;
+  max-width:1440px;
+  margin:0 auto;
+  min-height:calc(100vh - 36px);
+  background:var(--shell);
+  border-radius:26px;
+  box-shadow:0 24px 70px rgba(13,59,51,.08),0 2px 10px rgba(0,0,0,.03);
+  overflow:hidden;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  width:248px;
+  background:#ffffff;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  padding:24px 16px 20px;
+  flex-shrink:0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:2px 8px 24px;
+}
+.brand-left{display:flex;align-items:center;gap:11px}
+.logo{
+  width:36px;height:36px;border-radius:11px;
+  background:var(--teal);color:#fff;
+  display:grid;place-items:center;
+  font-size:18px;font-weight:800;
+  box-shadow:0 6px 14px rgba(13,59,51,.22);
+}
+.brand h1{font-size:16.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.brand p{font-size:10.5px;color:var(--muted);margin-top:1px}
+.brand-chev{color:var(--muted);font-size:13px;background:none;border:none;cursor:pointer}
+
+.nav-section-title{
+  font-size:10px;font-weight:800;letter-spacing:.9px;
+  color:#969c99;text-transform:uppercase;
+  padding:10px 12px 8px;
+}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{
+  background:transparent;border:none;
+  color:#4e5552;text-align:left;
+  padding:11px 13px;border-radius:11px;
+  font-size:13.5px;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.16s;
+  display:flex;gap:11px;align-items:center;
+}
+nav button:hover{background:var(--soft);color:var(--ink)}
+nav button.active{
+  background:var(--teal);color:#fff;
+  box-shadow:0 8px 20px rgba(13,59,51,.22);
+}
+nav button .nav-ico{font-size:15px;width:18px;text-align:center;opacity:.9}
+.sidebar-spacer{flex:1;min-height:20px}
+.sidebar-user{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 10px;
+  border-top:1px solid var(--line);
+  margin-top:12px;
+}
+.user-info{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.user-avatar{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:var(--teal-soft);color:var(--teal);
+  border:1px solid #c3dbd5;
+  display:grid;place-items:center;font-weight:800;font-size:14px;
+}
+.user-text{min-width:0;flex:1}
+.user-name{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:10.5px;color:var(--muted);margin-top:1px}
+.logout-btn{
+  background:var(--soft);border:none;color:#5a615e;
+  padding:8px 10px;border-radius:9px;cursor:pointer;
+  font-size:13px;transition:.15s;flex-shrink:0;
+}
+.logout-btn:hover{background:var(--badge-red-bg);color:var(--badge-red-tx)}
+
+/* ================= MAIN SHELL ================= */
+.main-wrap{flex:1;display:flex;flex-direction:column;min-width:0;background:#fff}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 30px 18px;
+  border-bottom:1px solid var(--line);
+  gap:16px;flex-wrap:wrap;
+}
+.topbar h2{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.topbar p{font-size:12px;color:var(--muted);margin-top:2px}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.circle-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;cursor:pointer;
+  font-size:15px;color:#3c4240;position:relative;
+  transition:.15s;font-family:inherit;
+}
+.circle-btn:hover{background:var(--soft);border-color:#d4dbd8}
+.circle-btn .dot{
+  position:absolute;top:8px;right:9px;width:6px;height:6px;
+  border-radius:50%;background:#d93838;border:1.5px solid #fff;
+}
+.top-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#0d3b33,#2c6e62);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;
+  margin-left:2px;border:2px solid #e3ece9;
+}
+main{
+  flex:1;padding:24px 30px 40px;
+  background:var(--canvas);
+  overflow-x:hidden;
+}
+
+/* ================= COMMON UI ================= */
+.page-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;margin-bottom:20px;flex-wrap:wrap;
+}
+.page-head h2{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.page-head p{color:var(--muted);font-size:12.5px;margin-top:3px}
+.page-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.search-pill{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:9px 14px;min-width:230px;
+}
+.search-pill input{
+  border:none;background:transparent;margin:0;padding:0;
+  font-size:12.5px;width:100%;outline:none;color:var(--ink);
+}
+.icon-sq-btn{
+  width:38px;height:38px;border-radius:11px;
+  background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;cursor:pointer;color:#444;
+}
+
+/* Buttons */
+.btn{
+  border:none;border-radius:11px;padding:10px 16px;
+  font-size:12.5px;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:.15s;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.btn.primary{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(13,59,51,.18)}
+.btn.primary:hover{background:var(--teal-2)}
+.btn.ghost{background:#fff;color:#2d3331;border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.tiny{padding:6px 11px;font-size:11.5px;background:var(--soft);color:var(--teal);border-radius:8px}
+.btn.tiny:hover{background:var(--teal-soft)}
+.btn.danger{background:#141716;color:#fff}
+.btn.danger:hover{background:#2b302e}
+.pill-select{
+  background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:7px 12px;font-size:12px;
+  font-weight:600;color:#333;cursor:pointer;
+}
+
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:8px;
+  font-size:11px;font-weight:700;white-space:nowrap;
+}
+.badge.good{background:var(--badge-green-bg);color:var(--badge-green-tx)}
+.badge.warn{background:#eef1f0;color:#5f6865}
+.badge.bad{background:var(--badge-red-bg);color:var(--badge-red-tx)}
+
+/* ================= DASHBOARD BENTO ================= */
+.bento-top{
+  display:grid;
+  grid-template-columns: 290px 1fr;
+  gap:16px;
+  margin-bottom:16px;
+}
+.stat-stack{display:flex;flex-direction:column;gap:14px}
+.metric-card{
+  background:#fff;border-radius:18px;padding:18px 20px;
+  border:1px solid var(--line);
+  box-shadow:0 4px 16px rgba(13,59,51,.03);
+  position:relative;
+}
+.metric-card .m-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.metric-card .m-lbl{font-size:12px;font-weight:600;color:#5a615e}
+.metric-card .m-val{font-size:26px;font-weight:800;letter-spacing:-.8px;margin-top:8px}
+.metric-card .m-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:10px;font-size:11px;color:var(--muted);
+}
+.m-arrow{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--soft);display:grid;place-items:center;
+  font-size:12px;color:var(--teal);margin-top:10px;
+}
+
+/* Right composite revenue card */
+.revenue-composite{
+  background:#fff;border-radius:20px;padding:18px 20px;
+  border:1px solid var(--line);
+  display:grid;
+  grid-template-columns: 1fr 1.15fr 0.95fr;
+  gap:16px;
+  align-items:stretch;
+}
+.rev-col{border-right:1px solid var(--line);padding-right:14px;display:flex;flex-direction:column;justify-content:space-between}
+.rev-col:last-child{border-right:none;padding-right:0}
+.rev-title{font-size:13px;font-weight:700;color:var(--ink)}
+.rev-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.rev-big{font-size:25px;font-weight:800;letter-spacing:-.7px;margin-top:6px}
+
+.rev-spark-box{
+  background:var(--soft);border-radius:15px;padding:14px 16px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.rev-spark-box .sp-val{font-size:21px;font-weight:800;margin:5px 0 2px}
+.rev-spark-box small{font-size:10.5px;color:var(--muted)}
+
+.rev-dark-card{
+  background:var(--teal);color:#fff;border-radius:16px;
+  padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.rev-dark-card::after{
+  content:'';position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;
+  border-radius:50%;background:rgba(255,255,255,.06);
+}
+.rev-dark-card .d-lbl{font-size:11.5px;opacity:.85;display:flex;justify-content:space-between}
+.rev-dark-card .d-val{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.6px}
+.rev-dark-card .d-sub{font-size:10.5px;opacity:.8;line-height:1.4;margin-top:8px}
+
+/* Bottom 2 col grid */
+.bento-bottom{
+  display:grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap:16px;
+  margin-bottom:16px;
+}
+.panel-card{
+  background:#fff;border-radius:20px;padding:20px 22px;
+  border:1px solid var(--line);
+  box-shadow:0 4px 16px rgba(13,59,51,.03);
+}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;gap:10px;flex-wrap:wrap;
+}
+.panel-head h3{font-size:15px;font-weight:800;letter-spacing:-.2px}
+
+/* Donut + Legend */
+.donut-wrap{
+  display:flex;justify-content:center;align-items:center;
+  padding:6px 0 12px;position:relative;
+}
+.donut-legend{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.donut-leg-row{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12.5px;padding:4px 0;
+}
+.donut-leg-left{display:flex;align-items:center;gap:9px;font-weight:600;color:#2c3230}
+.donut-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.donut-leg-right{display:flex;align-items:center;gap:12px}
+.donut-leg-val{font-weight:700;color:var(--ink)}
+.donut-leg-pct{color:var(--muted);font-size:11.5px;width:36px;text-align:right}
+
+/* Bar Chart Range Axis */
+.chart-wrap{padding:6px 0 0;overflow-x:auto}
+.month-toggle{display:flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px}
+.month-toggle button{
+  border:none;background:transparent;color:#555;
+  padding:6px 11px;font-size:11.5px;font-weight:700;
+  border-radius:7px;cursor:pointer;font-family:inherit;
+}
+.month-toggle button.active{background:var(--teal);color:#fff}
+
+/* ================= TABLES (BANKIO DARK HEADER) ================= */
+.table-card{
+  background:#fff;border-radius:20px;
+  border:1px solid var(--line);
+  overflow:hidden;
+  box-shadow:0 4px 16px rgba(13,59,51,.03);
+  margin-bottom:20px;
+}
+.table-card-head{
+  padding:16px 20px;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+  background:#fff;
+}
+.table-card-head h3{font-size:15px;font-weight:800}
+.table-dark-wrap{padding:0 14px 14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+.table-dark-wrap table{
+  border-radius:14px;overflow:hidden;
+}
+.table-dark-wrap thead th{
+  background:var(--dark-table);color:#fff;
+  text-align:left;padding:13px 16px;
+  font-size:11px;font-weight:700;letter-spacing:.4px;
+  text-transform:uppercase;white-space:nowrap;
+  border-bottom:none;
+}
+.table-dark-wrap thead th:first-child{border-radius:12px 0 0 12px}
+.table-dark-wrap thead th:last-child{border-radius:0 12px 12px 0}
+td{padding:13px 16px;border-bottom:1px solid #f0f2f1;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafbfa}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strong{font-weight:700}
+.muted{color:var(--muted);font-size:11.5px}
+
+.desc-cell{display:flex;align-items:center;gap:11px}
+.avatar-sm{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;font-size:13px;
+  background:var(--soft);color:var(--teal);font-weight:700;
+  border:1px solid #e2eae7;
+}
+.avatar-sm.dark{background:#181d1b;color:#fff}
+.avatar-sm.mint{background:var(--teal-soft);color:var(--teal)}
+.avatar-sm.red{background:var(--badge-red-bg);color:var(--badge-red-tx)}
+
+.export-mini{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.export-mini button{
+  background:none;border:none;cursor:pointer;
+  font-size:10.5px;font-weight:700;color:var(--muted);
+  display:flex;align-items:center;gap:4px;padding:1px 0;font-family:inherit;
+}
+.export-mini button:hover{color:var(--teal)}
+
+.table-footer-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 22px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);font-weight:600;
+}
+
+/* Action icon buttons */
+.actions{display:flex;gap:4px;justify-content:flex-end}
+.icon-btn{
+  background:var(--soft);border:none;cursor:pointer;
+  font-size:12.5px;color:#444;padding:6px 8px;border-radius:8px;
+  font-family:inherit;transition:.15s;
+}
+.icon-btn:hover{background:var(--teal-soft);color:var(--teal)}
+
+/* Keuangan 3 cards row */
+.keu-stats{
+  display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px;margin-bottom:18px;
+}
+.keu-stat{
+  background:#fff;border-radius:18px;padding:18px 20px;
+  border:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.keu-stat .ks-lbl{font-size:12px;color:#5a615e;font-weight:600}
+.keu-stat .ks-val{font-size:24px;font-weight:800;letter-spacing:-.7px;margin-top:6px}
+.keu-stat .ks-sub{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* Filter row */
+.filter-row{
+  display:grid;grid-template-columns:1fr 1fr auto;
+  gap:12px;padding:14px 20px;background:var(--soft);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.filter-row label{margin-bottom:0;font-size:11.5px;color:#4f5754}
+input,select{
+  width:100%;margin-top:5px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:10px;
+  font-size:13px;font-family:inherit;background:#fff;color:var(--ink);
+  font-weight:500;
+}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,59,51,.1)}
+label{display:block;font-size:12px;font-weight:700;color:#333;margin-bottom:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:-5px;margin-bottom:12px;line-height:1.5}
+
+/* Category bars (for extra breakdown) */
+.kat-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f1}
+.kat-row:last-child{border-bottom:none}
+.kat-name{width:140px;font-size:12.5px;font-weight:700;flex-shrink:0}
+.kat-bar-wrap{flex:1;height:8px;background:#eaf0ee;border-radius:6px;overflow:hidden;min-width:60px}
+.kat-bar{height:100%;border-radius:6px;background:var(--teal)}
+.kat-val{width:105px;text-align:right;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.kat-pct{width:48px;text-align:right;font-size:11.5px;color:var(--muted)}
+
+/* ================= MODAL ================= */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(13,24,21,.55);
+  display:grid;place-items:center;padding:20px;z-index:100;
+  backdrop-filter:blur(4px);
+}
+.modal{
+  background:#fff;border-radius:20px;width:100%;max-width:520px;
+  max-height:90vh;display:flex;flex-direction:column;
+  box-shadow:0 28px 70px rgba(0,0,0,.32);animation:pop .18s ease;
+}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px;font-weight:800}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1}
+.modal-foot{
+  padding:14px 22px;border-top:1px solid var(--line);
+  display:flex;justify-content:flex-end;gap:10px;
+  background:var(--canvas);border-radius:0 0 20px 20px;
+}
+
+/* Recipe rows in modal */
+.resep-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.resep-head span{font-size:12.5px;font-weight:800;color:#333}
+.resep-row{
+  display:grid;grid-template-columns:1fr 82px 58px 88px 30px;
+  gap:7px;align-items:center;margin-bottom:7px;
+}
+.resep-row select,.resep-row input{margin-top:0;padding:8px 9px;font-size:12.5px}
+.r-unit{font-size:11px;color:var(--muted);text-align:center}
+.r-sub{font-size:12px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.total-box{
+  background:var(--soft);border:1px dashed #cfdad6;
+  border-radius:12px;padding:13px 16px;margin-top:12px;
+  font-size:12.5px;line-height:1.9;
+}
+.total-box .row{display:flex;justify-content:space-between}
+.total-box .row.big{
+  font-size:14.5px;font-weight:800;
+  border-top:1px solid #dbe4e1;padding-top:8px;margin-top:6px;
+}
+.detail-line{
+  display:flex;justify-content:space-between;padding:7px 0;
+  font-size:12.5px;border-bottom:1px solid #f0f2f1;
+}
+.detail-line:last-child{border-bottom:none}
+
+/* Settings cards */
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.set-card{
+  background:#fff;border-radius:18px;padding:22px;
+  border:1px solid var(--line);
+}
+.set-card h3{font-size:15px;font-weight:800;margin-bottom:5px}
+
+/* ================= LOGIN SCREEN ================= */
+.login-screen{
+  position:fixed;inset:0;z-index:9999;display:none;place-items:center;
+  padding:20px;
+  background:radial-gradient(circle at 15% 20%,#15473d 0%,#081c18 55%,#040b0a 100%);
+}
+.login-card{
+  background:#fff;border-radius:24px;padding:36px 34px;
+  width:100%;max-width:410px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+.login-logo{
+  width:60px;height:60px;border-radius:16px;margin:0 auto 16px;
+  background:var(--teal);color:#fff;display:grid;place-items:center;
+  font-size:28px;box-shadow:0 12px 26px rgba(13,59,51,.35);
+}
+.login-card h1{text-align:center;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.login-sub{text-align:center;color:var(--muted);font-size:12.5px;margin-top:4px;margin-bottom:24px}
+.login-label{display:block;font-size:12px;font-weight:700;color:#333;margin-bottom:14px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:42px}
+.pw-toggle{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;font-size:15px;
+  padding:6px 8px;color:var(--muted);border-radius:7px;
+}
+.remember{display:flex;align-items:center;gap:9px;font-size:12px;color:#444;font-weight:500;margin-bottom:14px;cursor:pointer}
+.remember input{width:auto;margin:0;accent-color:var(--teal)}
+.login-error{color:var(--badge-red-tx);font-size:12px;font-weight:700;min-height:18px;margin-bottom:10px;text-align:center}
+.login-btn{width:100%;padding:12px;font-size:13.5px;justify-content:center}
+.login-hint{
+  margin-top:20px;padding:13px;background:var(--soft);border-radius:12px;
+  font-size:11.5px;color:var(--muted);line-height:1.7;text-align:center;
+  border:1px dashed #d3deda;
+}
+.login-hint code{
+  background:var(--teal-soft);padding:2px 7px;border-radius:6px;
+  color:var(--teal);font-weight:800;font-size:11px;
+}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* ================= DIALOG, TOAST, ALIGNMENT ================= */
+.table-dark-wrap thead th.num{text-align:right}
+#confirmRoot .modal-backdrop{z-index:200}
+.confirm-text{font-size:13px;line-height:1.6;white-space:pre-line}
+#toastRoot{position:fixed;right:18px;bottom:18px;z-index:10000;display:flex;flex-direction:column;gap:8px;max-width:min(380px,calc(100vw - 36px))}
+.toast{background:var(--teal);color:#fff;padding:12px 16px;border-radius:12px;font-size:12.5px;font-weight:600;line-height:1.5;box-shadow:0 12px 30px rgba(0,0,0,.2);animation:pop .18s ease}
+.toast.bad{background:var(--badge-red-tx)}
+.warn-text{color:var(--badge-red-tx);font-size:11.5px;font-weight:700}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1120px){
+  .bento-top{grid-template-columns:1fr}
+  .revenue-composite{grid-template-columns:1fr 1fr}
+  .rev-col:nth-child(2){border-right:none}
+  .bento-bottom{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  body{padding:0}
+  .app{border-radius:0;flex-direction:column;min-height:100vh}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--line);padding:16px}
+  nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  nav button{white-space:nowrap;padding:9px 12px;font-size:12px}
+  .nav-section-title{display:none}
+  .topbar{padding:16px}
+  main{padding:16px 14px 50px}
+  .revenue-composite{grid-template-columns:1fr}
+  .rev-col{border-right:none;border-bottom:1px solid var(--line);padding-bottom:12px;padding-right:0}
+  .keu-stats{grid-template-columns:1fr}
+  .filter-row{grid-template-columns:1fr}
+  .row2,.set-grid{grid-template-columns:1fr}
+  .resep-row{grid-template-columns:1fr 68px 46px 30px}
+  .r-unit{display:none}
+  .table-dark-wrap{overflow-x:auto}
+  table{min-width:680px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">☕</div>
+    <h1>Ransum Cafe</h1>
+    <p class="login-sub">Dashboard HPP &amp; Keuangan</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="login-label">
+        Username
+        <input type="text" id="login-user" autocomplete="username" placeholder="Masukkan username">
+      </label>
+      <label class="login-label">
+        Password
+        <div class="pw-wrap">
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="Masukkan password">
+          <button type="button" class="pw-toggle" id="pwToggle" title="Tampilkan password">👁️</button>
+        </div>
+      </label>
+      <label class="remember">
+        <input type="checkbox" id="rememberMe">
+        <span>Ingat saya selama 30 hari</span>
+      </label>
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="btn primary login-btn">Masuk</button>
+    </form>
+    <div class="login-hint" id="loginHint" hidden>
+      <b>Login pertama kali?</b><br>
+      Username <code>admin</code> · Password <code>admin123</code><br>
+      Segera ganti password di menu <b>Pengaturan</b>.
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div class="app" id="appRoot" style="display:none">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="logo">☕</div>
+        <div>
+          <h1>Ransum Cafe</h1>
+          <p>HPP &amp; Keuangan</p>
+        </div>
+      </div>
+      <button class="brand-chev" title="Menu">⌄</button>
+    </div>
+
+    <div class="nav-section-title">MAIN MENU</div>
+    <nav>
+      <button data-page="dashboard" class="active"><span class="nav-ico">⊞</span> Dashboard</button>
+      <button data-page="bahan"><span class="nav-ico">📦</span> Bahan Baku</button>
+      <button data-page="menu"><span class="nav-ico">🍽️</span> Menu &amp; Resep</button>
+      <button data-page="keuangan"><span class="nav-ico">💰</span> Keuangan</button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="nav-section-title">OTHERS</div>
+    <nav>
+      <button data-page="pengaturan"><span class="nav-ico">⚙️</span> Pengaturan</button>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-text">
+          <div class="user-name" id="userName">admin</div>
+          <div class="user-role" id="userRole">Owner</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" title="Keluar">🚪</button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div>
+        <h2 id="welcomeTitle">Welcome, Admin!</h2>
+        <p>Effortlessly manage your kitchen costs &amp; real-time financial insights</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="circle-btn" data-global-action="search" title="Cari">🔍</button>
+        <button class="circle-btn" data-global-action="export-pdf" title="Export PDF">📄<span class="dot"></span></button>
+        <button class="circle-btn" data-global-action="export-excel" title="Export Excel">📊</button>
+        <div class="top-avatar" id="topAvatar">A</div>
+      </div>
+    </header>
+
+    <main id="main"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="confirmRoot"></div>
+<div id="toastRoot" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   RANSUM CAFE — BANKIO THEME EDITION
+   ========================================================= */
+
+const LS_KEY = 'ransumCafeHPP_v1';
+const USERS_KEY   = 'ransumCafeUsers_v1';
+const SESSION_KEY = 'ransumCafeSession_v1';
+
+const SESSION_HOURS   = 8;
+const REMEMBER_DAYS   = 30;
+const MAX_ATTEMPTS    = 5;
+const LOCKOUT_MINUTES = 5;
+
+const KATEGORI_KREDIT = ['Bahan Organik','Bahan Anorganik','Operasional','Inventaris','Gaji Crew'];
+const KATEGORI_DEBIT  = ['Penjualan','Modal','Lain-lain'];
+
+const WARNA_KAT = {
+  'Bahan Organik':'#0d3b33',
+  'Bahan Anorganik':'#2c6e62',
+  'Operasional':'#6fa097',
+  'Inventaris':'#a5c6bf',
+  'Gaji Crew':'#d5e5e1',
+  'Penjualan':'#0d3b33',
+  'Modal':'#2c6e62',
+  'Lain-lain':'#a5c6bf'
+};
+
+const CHART_IN  = '#0d3b33';
+const CHART_OUT = '#b9d2cd';
+
+function ymd(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function tglHari(offset){
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return ymd(d);
+}
+function tglBulan(offset, day){
+  const now = new Date();
+  const maxDay = offset === 0 ? Math.min(now.getDate(), 28) : 28;
+  return ymd(new Date(now.getFullYear(), now.getMonth() + offset, Math.min(day, maxDay)));
+}
+
+const SEED = {
+  bahan: [
+    {id:'b1', nama:'Biji Kopi Arabika',    satuan:'gram', hargaBeli:180000, isi:1000},
+    {id:'b2', nama:'Susu UHT Full Cream',  satuan:'ml',   hargaBeli:22000,  isi:1000},
+    {id:'b3', nama:'Gula Aren Cair',       satuan:'ml',   hargaBeli:35000,  isi:1000},
+    {id:'b4', nama:'Es Batu',              satuan:'gram', hargaBeli:10000,  isi:5000},
+    {id:'b5', nama:'Cup 16oz + Lid',       satuan:'pcs',  hargaBeli:120000, isi:100}
+  ],
+  menu: [
+    {id:'m1', nama:'Kopi Susu Gula Aren', kategori:'Kopi', hargaJual:22000, resep:[
+      {bahanId:'b1', qty:18},{bahanId:'b2', qty:120},{bahanId:'b3', qty:20},
+      {bahanId:'b4', qty:100},{bahanId:'b5', qty:1}
+    ]},
+    {id:'m2', nama:'Americano', kategori:'Kopi', hargaJual:18000, resep:[
+      {bahanId:'b1', qty:18},{bahanId:'b4', qty:120},{bahanId:'b5', qty:1}
+    ]}
+  ],
+  transaksi: [
+    {id:'t01', tanggal: tglBulan(-11, 5),  keterangan:'Modal awal usaha', kategori:'Modal', jenis:'debit', nominal:5000000},
+    {id:'t02', tanggal: tglBulan(-11, 12), keterangan:'Beli biji kopi 1kg', kategori:'Bahan Organik', jenis:'kredit', nominal:180000},
+    {id:'t03', tanggal: tglBulan(-10, 3),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:6200000},
+    {id:'t04', tanggal: tglBulan(-10, 15), keterangan:'Gaji crew bulanan', kategori:'Gaji Crew', jenis:'kredit', nominal:3200000},
+    {id:'t05', tanggal: tglBulan(-9, 4),   keterangan:'Beli susu UHT 10L', kategori:'Bahan Organik', jenis:'kredit', nominal:220000},
+    {id:'t06', tanggal: tglBulan(-9, 20),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:7100000},
+    {id:'t07', tanggal: tglBulan(-8, 8),   keterangan:'Tagihan listrik & air', kategori:'Operasional', jenis:'kredit', nominal:420000},
+    {id:'t08', tanggal: tglBulan(-8, 22),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:6800000},
+    {id:'t09', tanggal: tglBulan(-7, 10),  keterangan:'Beli cup 500pcs', kategori:'Bahan Anorganik', jenis:'kredit', nominal:520000},
+    {id:'t10', tanggal: tglBulan(-7, 25),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:7400000},
+    {id:'t11', tanggal: tglBulan(-6, 6),   keterangan:'Gaji crew bulanan', kategori:'Gaji Crew', jenis:'kredit', nominal:3400000},
+    {id:'t12', tanggal: tglBulan(-6, 18),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:7900000},
+    {id:'t13', tanggal: tglBulan(-5, 9),   keterangan:'Beli blender baru', kategori:'Inventaris', jenis:'kredit', nominal:650000},
+    {id:'t14', tanggal: tglBulan(-5, 21),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:8100000},
+    {id:'t15', tanggal: tglBulan(-4, 7),   keterangan:'Beli gula aren 5L', kategori:'Bahan Organik', jenis:'kredit', nominal:175000},
+    {id:'t16', tanggal: tglBulan(-4, 19),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:8500000},
+    {id:'t17', tanggal: tglBulan(-3, 5),   keterangan:'Gaji crew bulanan', kategori:'Gaji Crew', jenis:'kredit', nominal:3400000},
+    {id:'t18', tanggal: tglBulan(-3, 17),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:8800000},
+    {id:'t19', tanggal: tglBulan(-2, 11),  keterangan:'Tagihan listrik & air', kategori:'Operasional', jenis:'kredit', nominal:450000},
+    {id:'t20', tanggal: tglBulan(-2, 24),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:9100000},
+    {id:'t21', tanggal: tglBulan(-1, 8),   keterangan:'Beli biji kopi 3kg', kategori:'Bahan Organik', jenis:'kredit', nominal:540000},
+    {id:'t22', tanggal: tglBulan(-1, 20),  keterangan:'Penjualan bulanan', kategori:'Penjualan', jenis:'debit', nominal:9400000},
+    {id:'t23', tanggal: tglBulan(0, 2),    keterangan:'Gaji crew bulanan', kategori:'Gaji Crew', jenis:'kredit', nominal:3500000},
+    {id:'t24', tanggal: tglBulan(0, 10),   keterangan:'Beli cup 500pcs', kategori:'Bahan Anorganik', jenis:'kredit', nominal:520000},
+    {id:'t25', tanggal: tglHari(-3),       keterangan:'Tagihan listrik & air', kategori:'Operasional', jenis:'kredit', nominal:460000},
+    {id:'t26', tanggal: tglHari(-1),       keterangan:'Penjualan minggu ini', kategori:'Penjualan', jenis:'debit', nominal:2450000}
+  ],
+  settings: { overheadPct:10, targetFoodCost:35 }
+};
+
+let state;
+let loadNotice = '';
+let keuanganFilter = { jenis:'all', kategori:'all' };
+let recapMonths = 6;
+let currentSession = null;
+let currentPage = 'dashboard';
+let searchKeuanganQuery = '';
+let dashboardQuery = '';
+
+/* =============== HELPERS =============== */
+const uid = () => (window.crypto && crypto.getRandomValues)
+  ? Array.from(crypto.getRandomValues(new Uint32Array(2))).map(n => n.toString(36)).join('')
+  : Date.now().toString(36) + Math.random().toString(36).slice(2,9);
+const rp    = n => { const v = Math.round(n || 0); return (v < 0 ? '−' : '') + 'Rp ' + Math.abs(v).toLocaleString('id-ID'); };
+const rpUnit= n => 'Rp ' + (n || 0).toLocaleString('id-ID', {maximumFractionDigits:2});
+const pct   = n => (Math.round((n || 0) * 10) / 10).toLocaleString('id-ID') + '%';
+const esc   = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num   = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : 0; };
+const today = () => ymd(new Date());
+const monthKey = (offset = 0) => { const n = new Date(); return ymd(new Date(n.getFullYear(), n.getMonth() + offset, 1)).slice(0,7); };
+
+function formatShort(n){
+  const abs = Math.abs(n);
+  const sign = n < 0 ? '−' : '';
+  const f = v => v.toLocaleString('id-ID', {maximumFractionDigits:2});
+  if(abs >= 1e9) return sign + f(abs/1e9) + 'M';
+  if(abs >= 1e6) return sign + f(abs/1e6) + 'jt';
+  if(abs >= 1e3) return sign + f(abs/1e3) + 'rb';
+  return sign + f(abs);
+}
+function isValidDate(s){
+  if(typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y,m,d] = s.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  return dt.getFullYear() === y && dt.getMonth() === m-1 && dt.getDate() === d;
+}
+function formatTanggal(s){
+  if(!isValidDate(s)) return '-';
+  return new Date(s + 'T00:00:00').toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+/* =============== VALIDASI DATA =============== */
+const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+const MAX_VAL = 1e13;
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isNum = (v, min = 0) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= MAX_VAL;
+const isText = v => typeof v === 'string' && v.trim() !== '' && v.length <= 200;
+
+/* Mengembalikan { data, errors }. data hanya berisi entri yang valid (objek baru, field terdaftar saja).
+   Import menolak bila errors tidak kosong; load() memakai entri valid dan menyimpan salinan aslinya. */
+function validateData(raw){
+  const errors = [];
+  if(!isObj(raw)) return { data:null, errors:['File bukan objek data Ransum Cafe.'] };
+  for(const k of ['bahan','menu','transaksi']){
+    if(!Array.isArray(raw[k])) errors.push('"' + k + '" harus berupa daftar (array).');
+  }
+  if(errors.length) return { data:null, errors };
+
+  const each = (name, list, fn) => {
+    const seen = new Set(), out = [];
+    list.forEach((it, i) => {
+      const at = name + ' #' + (i+1) + ': ';
+      if(!isObj(it)){ errors.push(at + 'bukan objek.'); return; }
+      if(typeof it.id !== 'string' || !ID_RE.test(it.id)){ errors.push(at + 'ID tidak valid.'); return; }
+      if(seen.has(it.id)){ errors.push(at + 'ID ganda "' + it.id + '".'); return; }
+      const clean = fn(it, at);
+      if(clean){ seen.add(it.id); out.push(clean); }
+    });
+    return out;
+  };
+  const fail = msg => { errors.push(msg); return null; };
+
+  const bahan = each('Bahan', raw.bahan, (b, at) => {
+    if(!isText(b.nama) || !isText(b.satuan)) return fail(at + 'nama/satuan kosong.');
+    if(!isNum(b.hargaBeli)) return fail(at + 'harga beli harus angka tidak negatif.');
+    if(!isNum(b.isi) || b.isi <= 0) return fail(at + 'isi kemasan harus lebih dari 0.');
+    return { id:b.id, nama:b.nama, satuan:b.satuan, hargaBeli:b.hargaBeli, isi:b.isi };
+  });
+
+  const menu = each('Menu', raw.menu, (m, at) => {
+    if(!isText(m.nama)) return fail(at + 'nama kosong.');
+    if(!Array.isArray(m.resep)) return fail(at + 'resep harus berupa daftar.');
+    let hargaJual = m.hargaJual;
+    if(!isNum(hargaJual)){ errors.push(at + 'harga jual harus angka tidak negatif.'); hargaJual = 0; }
+    const resep = [];
+    m.resep.forEach((r, j) => {
+      if(!isObj(r) || typeof r.bahanId !== 'string' || !ID_RE.test(r.bahanId) || !isNum(r.qty)){
+        errors.push(at + 'baris resep ' + (j+1) + ' tidak valid.'); return;
+      }
+      const row = { bahanId:r.bahanId, qty:r.qty };
+      if(isText(r.nama)) row.nama = r.nama;
+      resep.push(row);
+    });
+    return { id:m.id, nama:m.nama, kategori: isText(m.kategori) ? m.kategori : 'Umum', hargaJual, resep };
+  });
+
+  const transaksi = each('Transaksi', raw.transaksi, (t, at) => {
+    if(!isValidDate(t.tanggal)) return fail(at + 'tanggal harus YYYY-MM-DD yang benar.');
+    if(t.jenis !== 'debit' && t.jenis !== 'kredit') return fail(at + 'jenis harus debit atau kredit.');
+    const list = t.jenis === 'debit' ? KATEGORI_DEBIT : KATEGORI_KREDIT;
+    if(!list.includes(t.kategori)) return fail(at + 'kategori tidak sesuai jenis.');
+    if(!isText(t.keterangan)) return fail(at + 'keterangan kosong.');
+    if(!isNum(t.nominal) || t.nominal <= 0) return fail(at + 'nominal harus lebih dari 0.');
+    return { id:t.id, tanggal:t.tanggal, keterangan:t.keterangan, kategori:t.kategori, jenis:t.jenis, nominal:t.nominal };
+  });
+
+  const settings = { overheadPct:10, targetFoodCost:35 };
+  if(raw.settings !== undefined){
+    if(!isObj(raw.settings)) errors.push('"settings" harus berupa objek.');
+    else {
+      const o = raw.settings.overheadPct, t = raw.settings.targetFoodCost;
+      if(o !== undefined){ if(isNum(o) && o <= 1000) settings.overheadPct = o; else errors.push('Overhead harus 0–1000.'); }
+      if(t !== undefined){ if(isNum(t) && t > 0 && t <= 100) settings.targetFoodCost = t; else errors.push('Target food cost harus di atas 0 sampai 100.'); }
+    }
+  }
+  return { data:{ bahan, menu, transaksi, settings }, errors };
+}
+
+/* =============== PENYIMPANAN =============== */
+const CORRUPT_KEY = LS_KEY + '_corrupt';
+const freshSeed = () => JSON.parse(JSON.stringify(SEED));
+
+function load(){
+  let raw = null;
+  try{ raw = localStorage.getItem(LS_KEY); }
+  catch(e){ loadNotice = 'Penyimpanan browser tidak bisa diakses. Perubahan tidak akan tersimpan.'; }
+  if(raw === null) return freshSeed();
+  let result;
+  try{ result = validateData(JSON.parse(raw)); }
+  catch(e){ result = { data:null, errors:['JSON rusak'] }; }
+  if(result.errors.length){
+    try{ localStorage.setItem(CORRUPT_KEY, raw); }catch(e){}
+    loadNotice = result.data
+      ? result.errors.length + ' data tersimpan tidak valid dan dilewati. Salinan asli bisa diunduh di Pengaturan.'
+      : 'Data tersimpan rusak, diganti data contoh. Salinan asli bisa diunduh di Pengaturan.';
+  }
+  return result.data || freshSeed();
+}
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); return true; }
+  catch(e){ toast('Gagal menyimpan: penyimpanan browser penuh atau diblokir. Segera Export JSON.', 'bad'); return false; }
+}
+state = load();
+
+/* =============== NOTIFIKASI & KONFIRMASI =============== */
+function toast(msg, type){
+  const root = document.getElementById('toastRoot');
+  if(!root) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'bad' ? ' bad' : '');
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(() => el.remove(), type === 'bad' ? 7000 : 3500);
+}
+let confirmResolve = null;
+function closeConfirm(result){
+  document.getElementById('confirmRoot').innerHTML = '';
+  const done = confirmResolve; confirmResolve = null;
+  if(done) done(result);
+}
+function confirmDialog(message, okLabel){
+  closeConfirm(false);
+  const root = document.getElementById('confirmRoot');
+  root.innerHTML =
+    '<div class="modal-backdrop"><div class="modal" role="alertdialog" aria-modal="true" style="max-width:420px">' +
+      '<div class="modal-head"><h3>Konfirmasi</h3></div>' +
+      '<div class="modal-body"><p class="confirm-text"></p></div>' +
+      '<div class="modal-foot"><button class="btn ghost" data-no>Batal</button><button class="btn danger" data-yes></button></div>' +
+    '</div></div>';
+  root.querySelector('.confirm-text').textContent = message;
+  root.querySelector('[data-yes]').textContent = okLabel || 'Ya, lanjutkan';
+  root.querySelector('[data-yes]').onclick = () => closeConfirm(true);
+  root.querySelector('[data-no]').onclick = () => closeConfirm(false);
+  root.querySelector('[data-no]').focus();
+  return new Promise(res => { confirmResolve = res; });
+}
+
+/* =============== AUTH =============== */
+function simpleHash(str){
+  let h = 5381;
+  for(let i = 0; i < str.length; i++){
+    h = ((h << 5) + h) + str.charCodeAt(i);
+    h = h & 0xffffffff;
+  }
+  return (h >>> 0).toString(16).padStart(8,'0');
+}
+async function hashPassword(password, salt){
+  const data = salt + '::' + password + '::ransumCafe';
+  if(window.crypto && window.crypto.subtle){
+    try{
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }catch(e){}
+  }
+  let out = '';
+  for(let i = 0; i < 4; i++) out += simpleHash(data + '::' + i);
+  return out;
+}
+function generateSalt(){
+  const arr = new Uint8Array(16);
+  if(window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
+  else for(let i=0;i<16;i++) arr[i] = Math.floor(Math.random()*256);
+  return Array.from(arr).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+function getUsers(){
+  try{
+    const raw = localStorage.getItem(USERS_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    if(Array.isArray(list)) return list.filter(u => u && typeof u.username === 'string' && typeof u.salt === 'string' && typeof u.passwordHash === 'string');
+  }catch(e){}
+  return [];
+}
+function saveUsers(users){
+  try{ localStorage.setItem(USERS_KEY, JSON.stringify(users)); }catch(e){ toast('Gagal menyimpan data akun.', 'bad'); }
+}
+async function ensureDefaultUser(){
+  const users = getUsers();
+  if(users.length === 0){
+    const salt = generateSalt();
+    const passwordHash = await hashPassword('admin123', salt);
+    saveUsers([{
+      username: 'admin', displayName: 'Admin', role: 'Owner',
+      salt, passwordHash,
+      createdAt: new Date().toISOString(),
+      lastLogin: null, failedAttempts: 0, lockedUntil: null
+    }]);
+  }
+}
+function findUser(username){
+  return getUsers().find(u => u.username.toLowerCase() === String(username).toLowerCase());
+}
+function updateUser(username, updates){
+  const users = getUsers();
+  const idx = users.findIndex(u => u.username === username);
+  if(idx < 0) return false;
+  users[idx] = Object.assign({}, users[idx], updates);
+  saveUsers(users);
+  return true;
+}
+function createSession(user, remember){
+  const now = Date.now();
+  const expires = remember ? now + REMEMBER_DAYS*24*60*60*1000 : now + SESSION_HOURS*60*60*1000;
+  const session = {
+    username: user.username,
+    displayName: user.displayName || user.username,
+    role: user.role || 'Owner',
+    createdAt: now, expires, remember: !!remember,
+    token: generateSalt() + generateSalt()
+  };
+  try{ localStorage.setItem(SESSION_KEY, JSON.stringify(session)); }catch(e){}
+  return session;
+}
+function getSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !(s.expires > Date.now()) || !findUser(s.username)){
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return s;
+  }catch(e){ return null; }
+}
+function clearSession(){
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+function isAuthed(){ return !!currentSession && currentSession.expires > Date.now(); }
+async function updateLoginHint(){
+  const u = findUser('admin');
+  const isDefault = !!u && await hashPassword('admin123', u.salt) === u.passwordHash;
+  document.getElementById('loginHint').hidden = !isDefault;
+}
+function showLoginScreen(){
+  closeConfirm(false);
+  closeModal();
+  updateLoginHint();
+  document.getElementById('appRoot').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'grid';
+  document.body.style.overflow = 'hidden';
+  const u = document.getElementById('login-user');
+  if(u) setTimeout(() => u.focus(), 120);
+}
+function hideLoginScreen(){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appRoot').style.display = 'flex';
+  document.body.style.overflow = '';
+}
+function shakeLogin(){
+  const card = document.querySelector('.login-card');
+  if(!card) return;
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = 'shake .4s';
+}
+async function handleLogin(e){
+  if(e) e.preventDefault();
+  if(document.querySelector('#loginForm button[type="submit"]').disabled) return;
+  const userInput = document.getElementById('login-user').value.trim();
+  const passInput = document.getElementById('login-pass').value;
+  const remember  = document.getElementById('rememberMe').checked;
+  const errEl     = document.getElementById('loginError');
+  const submitBtn = document.querySelector('#loginForm button[type="submit"]');
+  errEl.textContent = '';
+  if(!userInput || !passInput){
+    errEl.textContent = 'Username dan password wajib diisi.';
+    return;
+  }
+  const user = findUser(userInput);
+  if(!user){
+    errEl.textContent = 'Username atau password salah.';
+    shakeLogin();
+    return;
+  }
+  if(user.lockedUntil && new Date(user.lockedUntil) > new Date()){
+    const sisa = Math.ceil((new Date(user.lockedUntil) - new Date()) / 60000);
+    errEl.textContent = 'Akun terkunci sementara. Coba lagi dalam ' + sisa + ' menit.';
+    return;
+  }
+  if(user.lockedUntil){ // masa kunci sudah habis: mulai hitungan baru
+    user.failedAttempts = 0;
+    updateUser(user.username, { failedAttempts: 0, lockedUntil: null });
+  }
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Memproses...';
+  const hash = await hashPassword(passInput, user.salt);
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Masuk';
+  if(hash !== user.passwordHash){
+    const attempts = (user.failedAttempts || 0) + 1;
+    const updates = { failedAttempts: attempts };
+    if(attempts >= MAX_ATTEMPTS){
+      updates.lockedUntil = new Date(Date.now() + LOCKOUT_MINUTES*60000).toISOString();
+      errEl.textContent = 'Terlalu banyak percobaan gagal. Akun terkunci ' + LOCKOUT_MINUTES + ' menit.';
+    } else {
+      errEl.textContent = 'Username atau password salah. (' + attempts + '/' + MAX_ATTEMPTS + ')';
+    }
+    updateUser(user.username, updates);
+    shakeLogin();
+    return;
+  }
+  updateUser(user.username, { failedAttempts: 0, lockedUntil: null, lastLogin: new Date().toISOString() });
+  currentSession = createSession(user, remember);
+  document.getElementById('login-pass').value = '';
+  document.getElementById('loginError').textContent = '';
+  startApp();
+}
+function startApp(){
+  hideLoginScreen();
+  updateSidebarUser();
+  goPage('dashboard');
+  if(loadNotice){ toast(loadNotice, 'bad'); loadNotice = ''; }
+}
+async function handleLogout(){
+  if(!await confirmDialog('Keluar dari akun ini?', 'Keluar')) return;
+  clearSession();
+  currentSession = null;
+  showLoginScreen();
+}
+function updateSidebarUser(){
+  const s = currentSession || getSession();
+  if(!s) return;
+  const display = s.displayName || s.username || 'User';
+  const initial = display.charAt(0).toUpperCase();
+  const nameEl = document.getElementById('userName');
+  const roleEl = document.getElementById('userRole');
+  const avEl = document.getElementById('userAvatar');
+  const topAv = document.getElementById('topAvatar');
+  const welcome = document.getElementById('welcomeTitle');
+  if(nameEl) nameEl.textContent = display;
+  if(roleEl) roleEl.textContent = s.role || 'Owner';
+  if(avEl) avEl.textContent = initial;
+  if(topAv) topAv.textContent = initial;
+  if(welcome) welcome.textContent = 'Welcome, ' + display + '!';
+}
+let changingPassword = false;
+async function changePassword(){
+  const oldEl = document.getElementById('pw-old');
+  const newEl = document.getElementById('pw-new');
+  const confEl = document.getElementById('pw-confirm');
+  if(!oldEl || !newEl || !confEl || changingPassword) return;
+  const oldPw = oldEl.value, newPw = newEl.value, confPw = confEl.value;
+  const bad = m => toast(m, 'bad');
+  if(!oldPw || !newPw || !confPw) return bad('Semua kolom password wajib diisi.');
+  if(newPw.length < 6) return bad('Password baru minimal 6 karakter.');
+  if(newPw !== confPw) return bad('Konfirmasi password baru tidak cocok.');
+  if(newPw === oldPw) return bad('Password baru harus berbeda dari yang lama.');
+  changingPassword = true;
+  try{
+    const user = currentSession && findUser(currentSession.username);
+    if(!user) return bad('User tidak ditemukan. Silakan login ulang.');
+    if(await hashPassword(oldPw, user.salt) !== user.passwordHash) return bad('Password lama salah.');
+    const salt = generateSalt();
+    updateUser(user.username, { salt, passwordHash: await hashPassword(newPw, salt) });
+    oldEl.value = newEl.value = confEl.value = '';
+    toast('Password berhasil diubah.');
+  } finally { changingPassword = false; }
+}
+
+/* =============== KALKULASI HPP =============== */
+function hargaSatuan(bahan){ return (!bahan || !bahan.isi) ? 0 : bahan.hargaBeli / bahan.isi; }
+function bahanById(id){ return state.bahan.find(b => b.id === id); }
+
+function hitungMenu(menu){
+  let hppBahan = 0;
+  const rincian = [], hilang = [];
+  (menu.resep || []).forEach(r => {
+    const b = bahanById(r.bahanId);
+    if(!b){ hilang.push(r.nama || r.bahanId); return; }
+    const sub = hargaSatuan(b) * num(r.qty);
+    hppBahan += sub;
+    rincian.push({ nama: b.nama, qty: num(r.qty), satuan: b.satuan, hargaSatuan: hargaSatuan(b), sub });
+  });
+  const overhead = hppBahan * (num(state.settings.overheadPct) / 100);
+  const hpp      = hppBahan + overhead;
+  const harga    = num(menu.hargaJual);
+  const margin   = harga - hpp;
+  const marginPct   = harga > 0 ? (margin / harga) * 100 : 0;
+  const foodCostPct = harga > 0 ? (hppBahan / harga) * 100 : 0;
+  const target      = num(state.settings.targetFoodCost);
+  const rekomendasi = target > 0 ? hppBahan / (target / 100) : 0;
+  const lengkap = !hilang.length && rincian.length > 0;
+  const valid = lengkap && harga > 0;
+  return { hppBahan, overhead, hpp, harga, margin, marginPct, foodCostPct, rekomendasi, rincian, hilang, lengkap, valid };
+}
+/* Sehat = di bawah/sama dengan target; Perhatian = sampai 5 poin di atas target. */
+function statusFC(fc){
+  const v = Math.round(fc * 10) / 10, target = num(state.settings.targetFoodCost);
+  if(v <= target) return { cls:'good', txt:'Sehat' };
+  if(v <= target + 5) return { cls:'warn', txt:'Perhatian' };
+  return { cls:'bad', txt:'Terlalu Tinggi' };
+}
+function statusMenu(k){
+  if(k.hilang.length) return { cls:'bad', txt:'⚠ ' + k.hilang.length + ' bahan terhapus' };
+  if(!k.lengkap) return { cls:'bad', txt:'⚠ Resep kosong' };
+  if(k.harga <= 0) return { cls:'warn', txt:'Harga belum diisi' };
+  return statusFC(k.foodCostPct);
+}
+function rekomendasiBulat(n){ return n <= 0 ? 0 : Math.ceil(n / 500 - 1e-9) * 500; }
+
+/* =============== KALKULASI KEUANGAN =============== */
+function getTotal(jenis){
+  return (state.transaksi || []).filter(t => t.jenis === jenis).reduce((s,t) => s + num(t.nominal), 0);
+}
+function getTotalKategori(kat, jenis){
+  return (state.transaksi || []).filter(t => t.kategori === kat && (!jenis || t.jenis === jenis))
+    .reduce((s,t) => s + num(t.nominal), 0);
+}
+function getTotalBulan(jenis, offset){
+  const m = monthKey(offset);
+  return state.transaksi.filter(t => t.jenis === jenis && t.tanggal.startsWith(m)).reduce((s,t) => s + num(t.nominal), 0);
+}
+const getTotalBulanIni  = jenis => getTotalBulan(jenis, 0);
+const getPrevMonthTotal = jenis => getTotalBulan(jenis, -1);
+/* Pendapatan = pemasukan selain setoran modal. */
+function getRevenueBulanIni(){
+  const m = monthKey(0);
+  return state.transaksi.filter(t => t.jenis === 'debit' && t.kategori !== 'Modal' && t.tanggal.startsWith(m))
+    .reduce((s,t) => s + num(t.nominal), 0);
+}
+/* Pertumbuhan bulan ini vs bulan lalu. naikBaik: true untuk pemasukan, false untuk pengeluaran. */
+function growthBadge(jenis){
+  const cur = getTotalBulanIni(jenis), prev = getPrevMonthTotal(jenis);
+  if(prev <= 0) return { cls:'warn', arrow:'•', txt: cur > 0 ? 'Baru' : 'N/A' };
+  const g = Math.round((cur - prev) / prev * 1000) / 10;
+  const naikBaik = jenis === 'debit';
+  return {
+    cls: g === 0 ? 'warn' : (g > 0) === naikBaik ? 'good' : 'bad',
+    arrow: g > 0 ? '↑' : g < 0 ? '↓' : '•',
+    txt: (g > 0 ? '+' : g < 0 ? '−' : '') + Math.abs(g).toLocaleString('id-ID') + '%'
+  };
+}
+
+function getMonthlyRecap(monthsBack){
+  const result = [];
+  const now = new Date();
+  for(let i = monthsBack - 1; i >= 0; i--){
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+    const label     = d.toLocaleDateString('id-ID', {month:'short'});
+    const labelLong = d.toLocaleDateString('id-ID', {month:'short', year:'numeric'});
+    const debit  = (state.transaksi||[]).filter(t => t.jenis==='debit'  && (t.tanggal||'').startsWith(key)).reduce((s,t)=>s+num(t.nominal),0);
+    const kredit = (state.transaksi||[]).filter(t => t.jenis==='kredit' && (t.tanggal||'').startsWith(key)).reduce((s,t)=>s+num(t.nominal),0);
+    result.push({ key, label, labelLong, year: d.getFullYear(), month: d.getMonth()+1, debit, kredit, saldo: debit - kredit });
+  }
+  return result;
+}
+
+/* =============== CHARTS (BANKIO STYLE) =============== */
+function buildSparklineSVG(values, color){
+  const W = 92, H = 42;
+  const max = Math.max(...values, 1);
+  const min = Math.min(...values, 0);
+  const span = Math.max(max - min, 1);
+  const pts = values.map((v, i) => {
+    const x = 4 + (i / Math.max(values.length - 1, 1)) * (W - 8);
+    const y = H - 5 - ((v - min) / span) * (H - 12);
+    return x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+  return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<polyline fill="none" stroke="' + (color || '#0d3b33') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '"/>' +
+    '</svg>';
+}
+
+function buildDonutSVG(items){
+  // items: [{label, val, pct, color}]
+  const size = 230, cx = 115, cy = 115, r = 74, strokeW = 11;
+  const C = 2 * Math.PI * r;
+  let offset = 0;
+  const total = items.reduce((s,x) => s + x.val, 0);
+  if(total <= 0){
+    return '<svg viewBox="0 0 230 230" style="width:220px;height:220px;max-width:100%;font-family:Inter,sans-serif">' +
+      '<circle cx="115" cy="115" r="74" fill="none" stroke="#e7ecea" stroke-width="11"/>' +
+      '<text x="115" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c827f">Belum ada</text>' +
+      '<text x="115" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c827f">pengeluaran</text></svg>';
+  }
+
+  let circles = '';
+  let nodes = '';
+  let pills = '';
+
+  items.forEach((it, idx) => {
+    const frac = it.val / total;
+    const len = Math.max(frac * C - 6, 2);
+    const dash = len + ' ' + (C - len);
+    const rot = (offset / C) * 360 - 90;
+    circles += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + it.color + '" stroke-width="' + strokeW + '" stroke-dasharray="' + dash + '" stroke-linecap="round" transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')"/>';
+
+    // Node dot at boundary
+    const angle = (offset / C) * 2 * Math.PI - Math.PI/2;
+    const nx = cx + Math.cos(angle) * r;
+    const ny = cy + Math.sin(angle) * r;
+    nodes += '<circle cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="5.5" fill="#fff" stroke="' + it.color + '" stroke-width="2.5"/>';
+
+    // Floating percentage pill
+    const midAngle = ((offset + (frac*C)/2) / C) * 2 * Math.PI - Math.PI/2;
+    const px = cx + Math.cos(midAngle) * (r + 28);
+    const py = cy + Math.sin(midAngle) * (r + 28);
+    if(it.pct >= 5) pills += '<g transform="translate(' + (px-21).toFixed(1) + ',' + (py-11).toFixed(1) + ')">' +
+      '<rect width="42" height="22" rx="11" fill="#ffffff" stroke="#e4eae8" stroke-width="1"/>' +
+      '<text x="21" y="14.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c2220">' + it.pctInt + '%</text>' +
+      '</g>';
+
+    offset += frac * C;
+  });
+
+  return '<svg viewBox="0 0 ' + size + ' ' + size + '" style="width:220px;height:220px;max-width:100%;overflow:visible;font-family:Inter,sans-serif">' +
+    circles + nodes + pills +
+    '<text x="' + cx + '" y="' + (cy-4) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2220">Expenditure</text>' +
+    '<text x="' + cx + '" y="' + (cy+12) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2220">Category</text>' +
+    '</svg>';
+}
+
+/* Skala sumbu "bulat": 4 interval sama besar, tiap label adalah nilai garisnya. */
+function niceStep(x){
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  return [1,2,2.5,5,10].find(m => m * p >= x) * p;
+}
+function buildChartSVG(monthly, W, H){
+  const padL = 62, padR = 18, padT = 30, padB = 42;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const maxVal = Math.max(...monthly.flatMap(d => [d.debit, d.kredit]), 0);
+  const top = maxVal > 0 ? niceStep(maxVal / 4) * 4 : 0;
+  const groupW = chartW / Math.max(monthly.length, 1);
+  const barW = Math.min(22, Math.max(10, groupW * 0.26));
+
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:' + W + 'px;height:auto;display:block;margin:0 auto;font-family:Inter,sans-serif">';
+
+  for(let i = 0; i <= 4; i++){
+    const y = padT + (chartH * i / 4);
+    svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W-padR) + '" y2="' + y + '" stroke="#e6ecea" stroke-width="1"/>';
+    if(top > 0 || i === 4){
+      svg += '<text x="' + (padL-10) + '" y="' + (y+4) + '" text-anchor="end" font-size="10.5" fill="#6f7673" font-weight="600">' +
+        formatShort(top * (4 - i) / 4) + '</text>';
+    }
+  }
+
+  const bar = (x, val, color, label) => {
+    if(!(val > 0) || !top) return '';
+    const h = Math.max((val / top) * chartH, 2);
+    return '<rect x="' + x + '" y="' + (padT + chartH - h) + '" width="' + barW + '" height="' + h + '" fill="' + color + '" rx="' + Math.min(barW/2, h/2) + '">' +
+      '<title>' + esc(label + ': ' + rp(val)) + '</title></rect>';
+  };
+  monthly.forEach((d, i) => {
+    const cx = padL + groupW * i + groupW/2;
+    svg += bar(cx - barW - 2, d.debit, CHART_IN, 'Pemasukan ' + d.labelLong);
+    svg += bar(cx + 2, d.kredit, CHART_OUT, 'Pengeluaran ' + d.labelLong);
+    svg += '<text x="' + cx + '" y="' + (H-padB+22) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#141716">' + esc(d.label) + '</text>';
+  });
+  if(!top) svg += '<text x="' + (padL + chartW/2) + '" y="' + (padT + chartH/2) + '" text-anchor="middle" font-size="12" fill="#7c827f">Belum ada transaksi pada periode ini</text>';
+
+  svg += '<line x1="' + padL + '" y1="' + (padT+chartH) + '" x2="' + (W-padR) + '" y2="' + (padT+chartH) + '" stroke="#cfd9d6" stroke-width="1.2"/>';
+  svg += '<g transform="translate(' + (padL+4) + ',10)">' +
+    '<circle cx="5" cy="0" r="4.5" fill="' + CHART_IN + '"/>' +
+    '<text x="15" y="4" font-size="10.5" fill="#4b524f" font-weight="700">Pemasukan</text>' +
+    '<circle cx="98" cy="0" r="4.5" fill="' + CHART_OUT + '"/>' +
+    '<text x="108" y="4" font-size="10.5" fill="#4b524f" font-weight="700">Pengeluaran</text>' +
+    '</g>';
+  return svg + '</svg>';
+}
+
+/* =============== NAVIGASI =============== */
+function goPage(page){
+  if(page !== currentPage){ searchKeuanganQuery = ''; dashboardQuery = ''; }
+  currentPage = page;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  render();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => { if(isAuthed()) goPage(btn.dataset.page); });
+});
+
+function render(){
+  updateSidebarUser();
+  const main = document.getElementById('main');
+  if(currentPage === 'dashboard')       main.innerHTML = viewDashboard();
+  else if(currentPage === 'bahan')      main.innerHTML = viewBahan();
+  else if(currentPage === 'menu')       main.innerHTML = viewMenu();
+  else if(currentPage === 'keuangan')   main.innerHTML = viewKeuangan();
+  else                                  main.innerHTML = viewPengaturan();
+
+  if(currentPage === 'keuangan') renderKeuanganTable();
+  if(currentPage === 'dashboard') renderDashboardResults();
+}
+
+/* =============== VIEW: DASHBOARD (BANKIO BENTO) =============== */
+function viewDashboard(){
+  const data = state.menu.map(m => ({ m, k: hitungMenu(m) }));
+  const valid = data.filter(d => d.k.valid);
+  const avgFC = valid.length ? valid.reduce((s, d) => s + d.k.foodCostPct, 0) / valid.length : null;
+  const sehat = valid.filter(d => statusFC(d.k.foodCostPct).cls === 'good').length;
+  const bahaya = data.length - sehat;
+
+  const totalDebit = getTotal('debit');
+  const totalKredit = getTotal('kredit');
+  const saldo = totalDebit - totalKredit;
+  const cashflow = getTotalBulanIni('debit') - getTotalBulanIni('kredit');
+  const revenue = getRevenueBulanIni();
+  const inc = growthBadge('debit');
+  const exp = growthBadge('kredit');
+  const savingsRate = totalDebit > 0 ? pct(saldo / totalDebit * 100) : 'N/A';
+
+  // Donut categories (top 3 kredit + lainnya)
+  const katList = KATEGORI_KREDIT.map(k => ({
+    label: k,
+    val: getTotalKategori(k, 'kredit'),
+    color: WARNA_KAT[k]
+  })).filter(x => x.val > 0).sort((a,b) => b.val - a.val);
+  const topKat = katList.slice(0, 3);
+  const restVal = katList.slice(3).reduce((s,x) => s + x.val, 0);
+  if(restVal > 0) topKat.push({ label:'Lainnya', val:restVal, color:'#c9dfda' });
+  // Pembulatan sisa terbesar agar total selalu 100%
+  topKat.forEach(x => { x.pct = x.val / totalKredit * 100; x.pctInt = Math.floor(x.pct); });
+  let sisa = topKat.length ? 100 - topKat.reduce((s,x) => s + x.pctInt, 0) : 0;
+  topKat.slice().sort((a,b) => (b.pct % 1) - (a.pct % 1)).forEach(x => { if(sisa > 0){ x.pctInt++; sisa--; } });
+
+  const donutSvg = buildDonutSVG(topKat);
+
+  const monthly = getMonthlyRecap(recapMonths);
+  const chartW = Math.max(560, monthly.length * 64 + 120);
+  const chartSvg = buildChartSVG(monthly, chartW, 255);
+  const sparkSvg = buildSparklineSVG(getMonthlyRecap(6).map(m => m.saldo), '#0d3b33');
+
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Financial Insights Dashboard</h2>
+        <p>Ringkasan HPP, margin menu, dan arus kas Ransum Cafe</p>
+      </div>
+      <div class="page-actions">
+        <div class="search-pill">
+          <span>🔍</span>
+          <input type="text" id="dash-search" placeholder="Search for menu or transaction..." value="${esc(dashboardQuery)}">
+        </div>
+        <button class="btn ghost" data-action="export-pdf">📄 PDF</button>
+        <button class="btn primary" data-action="add-tr">+ Transaksi</button>
+      </div>
+    </div>
+
+    <!-- TOP BENTO -->
+    <div class="bento-top">
+      <div class="stat-stack">
+        <div class="metric-card">
+          <div class="m-top">
+            <div>
+              <div class="m-lbl">Total Income (Pemasukan)</div>
+              <div class="m-val">${rp(totalDebit)}</div>
+            </div>
+            <span class="badge ${inc.cls}">${inc.txt}</span>
+          </div>
+          <div class="m-foot">
+            <span class="m-arrow">${inc.arrow}</span>
+            <span>Bulan ini vs bulan lalu</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="m-top">
+            <div>
+              <div class="m-lbl">Total Expenses (Pengeluaran)</div>
+              <div class="m-val">${rp(totalKredit)}</div>
+            </div>
+            <span class="badge ${exp.cls}">${exp.txt}</span>
+          </div>
+          <div class="m-foot">
+            <span class="m-arrow">${exp.arrow}</span>
+            <span>Bulan ini vs bulan lalu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-composite">
+        <div class="rev-col">
+          <div>
+            <div class="rev-title">Revenue</div>
+            <div class="rev-sub">This Month (di luar modal)</div>
+          </div>
+          <div class="rev-big">${rp(revenue)}</div>
+          <div class="muted">${state.menu.length} menu aktif • ${state.bahan.length} bahan</div>
+        </div>
+
+        <div class="rev-col" style="border-right:none;padding-right:0">
+          <div class="rev-spark-box">
+            <div>
+              <small>Net Cashflow Bulan Ini</small>
+              <div class="sp-val">${rp(cashflow)}</div>
+              <small>${cashflow > 0 ? 'Surplus bulan ini' : cashflow < 0 ? 'Defisit bulan ini' : 'Impas bulan ini'}</small>
+            </div>
+            <div>${sparkSvg}</div>
+          </div>
+        </div>
+
+        <div class="rev-dark-card">
+          <div>
+            <div class="d-lbl"><span>Available Balance</span><span>◎</span></div>
+            <div class="d-val">${rp(saldo)}</div>
+          </div>
+          <div class="d-sub">Savings percentage is <b>${savingsRate}</b> of total income</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BENTO -->
+    <div class="bento-bottom">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3>Expenditure Category</h3>
+          <span class="badge good">${avgFC === null ? 'N/A' : pct(avgFC)} Avg FC</span>
+        </div>
+        <div class="donut-wrap">
+          ${donutSvg}
+        </div>
+        <div class="donut-legend">
+          ${topKat.length ? '' : '<div class="muted" style="text-align:center">Belum ada pengeluaran tercatat.</div>'}
+          ${topKat.map(x => `
+            <div class="donut-leg-row">
+              <div class="donut-leg-left">
+                <span class="donut-dot" style="background:${x.color}"></span>
+                <span>${esc(x.label)}</span>
+              </div>
+              <div class="donut-leg-right">
+                <span class="donut-leg-val">${rp(x.val)}</span>
+                <span class="donut-leg-pct">${x.pctInt === 0 ? '&lt;1' : x.pctInt}%</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3>Monthly Financial</h3>
+            <div class="muted">Pemasukan vs Pengeluaran (${recapMonths} bulan)</div>
+          </div>
+          <div class="month-toggle">
+            ${[1,3,6,12].map(n => '<button data-action="set-months" data-m="' + n + '" class="' + (recapMonths===n?'active':'') + '">' + n + ' Bln</button>').join('')}
+          </div>
+        </div>
+        <div class="chart-wrap">${chartSvg}</div>
+      </div>
+    </div>
+
+    <!-- HPP TABLE -->
+    <div class="table-card">
+      <div class="table-card-head">
+        <div>
+          <h3>Analisis HPP per Menu</h3>
+          <div class="muted">Diurutkan dari margin terbesar • ${sehat} sehat / ${bahaya} perlu evaluasi</div>
+        </div>
+        <button class="btn tiny" data-action="goto-menu">Lihat Semua Menu →</button>
+      </div>
+      <div class="table-dark-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Menu</th>
+              <th class="num">HPP Bahan</th>
+              <th class="num">HPP + Overhead</th>
+              <th class="num">Harga Jual</th>
+              <th class="num">Margin</th>
+              <th>Food Cost</th>
+            </tr>
+          </thead>
+          <tbody id="dash-menu-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="dash-tr-results"></div>
+  `;
+}
+
+function renderDashboardResults(){
+  const body = document.getElementById('dash-menu-body');
+  if(!body) return;
+  const q = dashboardQuery.trim().toLowerCase();
+  let data = state.menu.map(m => ({ m, k: hitungMenu(m) }))
+    .sort((a,b) => (b.k.valid - a.k.valid) || (b.k.margin - a.k.margin));
+  data = q ? data.filter(({m}) => (m.nama + ' ' + m.kategori).toLowerCase().includes(q)) : data.slice(0, 6);
+
+  body.innerHTML = data.map(({m,k}) => {
+    const st = statusMenu(k);
+    return '<tr>' +
+      '<td><div class="desc-cell">' +
+        '<div class="avatar-sm ' + (st.cls === 'good' ? 'mint' : st.cls === 'warn' ? '' : 'dark') + '">' + esc(m.nama.slice(0,2).toUpperCase()) + '</div>' +
+        '<div><div class="strong">' + esc(m.nama) + '</div><div class="muted">' + esc(m.kategori || 'Umum') + ' • ' + m.resep.length + ' bahan</div></div>' +
+      '</div></td>' +
+      '<td class="num">' + rp(k.hppBahan) + '</td>' +
+      '<td class="num strong">' + rp(k.hpp) + '</td>' +
+      '<td class="num">' + rp(k.harga) + '</td>' +
+      '<td class="num strong">' + (k.valid ? rp(k.margin) : '—') + '</td>' +
+      '<td><span class="badge ' + st.cls + '">' + (k.valid ? pct(k.foodCostPct) + ' • ' : '') + st.txt + '</span></td>' +
+    '</tr>';
+  }).join('') || '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--muted)">' + (q ? 'Tidak ada menu yang cocok.' : 'Belum ada menu.') + '</td></tr>';
+
+  const box = document.getElementById('dash-tr-results');
+  if(!q){ box.innerHTML = ''; return; }
+  const found = cariTransaksi(state.transaksi, q);
+  box.innerHTML = '<div class="table-card"><div class="table-card-head"><h3>Transaksi yang cocok</h3><span class="muted">' +
+    found.length + ' transaksi' + (found.length > 10 ? ', 10 terbaru ditampilkan' : '') + '</span></div><div class="table-dark-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th class="num">Nominal</th></tr></thead><tbody>' +
+    (found.slice(0,10).map(t => '<tr><td>' + formatTanggal(t.tanggal) + '</td><td>' + esc(t.keterangan) + '</td><td>' + esc(t.kategori) + '</td><td class="num strong">' +
+      (t.jenis === 'debit' ? '+ ' : '− ') + rp(t.nominal) + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">Tidak ada transaksi yang cocok.</td></tr>') +
+    '</tbody></table></div></div>';
+}
+function cariTransaksi(list, q){
+  return list.filter(t => !q || [t.keterangan, t.kategori, t.tanggal, formatTanggal(t.tanggal), String(t.nominal), rp(t.nominal)]
+      .join(' ').toLowerCase().includes(q))
+    .sort((a,b) => b.tanggal.localeCompare(a.tanggal) || b.nominal - a.nominal);
+}
+
+/* =============== VIEW: BAHAN BAKU =============== */
+function viewBahan(){
+  let rows = '';
+  if(!state.bahan.length){
+    rows = '<tr><td colspan="6" style="text-align:center;padding:34px;color:var(--muted)">Belum ada bahan baku. Klik <b>+ Tambah Bahan</b>.</td></tr>';
+  } else {
+    state.bahan.slice().sort((a,b) => a.nama.localeCompare(b.nama, 'id')).forEach((b, idx) => {
+      const initials = (b.nama || 'B').slice(0,2).toUpperCase();
+      rows += '<tr>' +
+        '<td><div class="desc-cell">' +
+          '<div class="avatar-sm ' + (idx % 2 === 0 ? 'mint' : '') + '">' + esc(initials) + '</div>' +
+          '<div><div class="strong">' + esc(b.nama) + '</div><div class="muted">Satuan: ' + esc(b.satuan) + '</div></div>' +
+        '</div></td>' +
+        '<td>' + esc(b.satuan) + '</td>' +
+        '<td class="num">' + rp(b.hargaBeli) + '</td>' +
+        '<td class="num">' + num(b.isi).toLocaleString('id-ID') + ' ' + esc(b.satuan) + '</td>' +
+        '<td class="num strong" style="color:var(--teal)">' + rpUnit(hargaSatuan(b)) + ' <span class="muted">/' + esc(b.satuan) + '</span></td>' +
+        '<td><div class="actions">' +
+          '<button class="icon-btn" data-action="edit-bahan" data-id="' + b.id + '" title="Edit">✏️</button>' +
+          '<button class="icon-btn" data-action="del-bahan" data-id="' + b.id + '" title="Hapus">🗑️</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+  }
+
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Bahan Baku &amp; Inventaris</h2>
+        <p>Masukkan harga beli per kemasan — sistem menghitung harga per gram/ml/pcs</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn ghost" data-action="export-excel">📊 Excel</button>
+        <button class="btn primary" data-action="add-bahan">+ Tambah Bahan</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-head">
+        <h3>Daftar Bahan Baku</h3>
+        <span class="muted">${state.bahan.length} bahan terdaftar</span>
+      </div>
+      <div class="table-dark-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Bahan</th><th>Satuan</th>
+              <th class="num">Harga Beli</th><th class="num">Isi Kemasan</th>
+              <th class="num">Harga / Satuan</th><th></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="table-footer-bar">
+        <span>⇅ Diurutkan berdasarkan nama (A–Z)</span>
+        <span>Total ${state.bahan.length} items</span>
+      </div>
+    </div>
+  `;
+}
+
+/* =============== VIEW: MENU =============== */
+function viewMenu(){
+  let rows = '';
+  if(!state.menu.length){
+    rows = '<tr><td colspan="7" style="text-align:center;padding:34px;color:var(--muted)">Belum ada menu. Klik <b>+ Tambah Menu</b>.</td></tr>';
+  } else {
+    state.menu.forEach((m, idx) => {
+      const k = hitungMenu(m);
+      const st = statusMenu(k);
+      const initials = (m.nama || 'M').slice(0,2).toUpperCase();
+      rows += '<tr>' +
+        '<td><div class="desc-cell">' +
+          '<div class="avatar-sm ' + (idx % 2 === 0 ? 'dark' : 'mint') + '">' + esc(initials) + '</div>' +
+          '<div><div class="strong">' + esc(m.nama) + '</div><div class="muted">' + esc(m.kategori || 'Umum') + ' • ' + (m.resep||[]).length + ' bahan</div>' +
+          (k.lengkap ? '' : '<div class="warn-text">' + (k.hilang.length ? '⚠ Bahan terhapus: ' + esc(k.hilang.join(', ')) : '⚠ Resep kosong') + '</div>') +
+          '</div>' +
+        '</div></td>' +
+        '<td class="num strong">' + rp(k.hpp) + '</td>' +
+        '<td class="num">' + rp(k.harga) + '</td>' +
+        '<td class="num strong">' + (k.valid ? rp(k.margin) : '—') + '</td>' +
+        '<td class="num">' + (k.valid ? pct(k.marginPct) : '—') + '</td>' +
+        '<td class="num"><span class="badge ' + st.cls + '">' + (k.valid ? pct(k.foodCostPct) : st.txt) + '</span></td>' +
+        '<td><div class="actions">' +
+          '<button class="icon-btn" data-action="detail-menu" data-id="' + m.id + '" title="Detail">👁️</button>' +
+          '<button class="icon-btn" data-action="edit-menu" data-id="' + m.id + '" title="Edit">✏️</button>' +
+          '<button class="icon-btn" data-action="del-menu" data-id="' + m.id + '" title="Hapus">🗑️</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+  }
+
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Menu &amp; Resep HPP</h2>
+        <p>Susun komposisi tiap menu untuk menghitung HPP secara otomatis</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn primary" data-action="add-menu">+ Tambah Menu</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-head">
+        <h3>Daftar Menu &amp; Margin</h3>
+        <span class="muted">${state.menu.length} menu</span>
+      </div>
+      <div class="table-dark-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Menu</th><th class="num">HPP</th><th class="num">Harga Jual</th>
+              <th class="num">Margin</th><th class="num">Margin %</th>
+              <th class="num">Food Cost</th><th></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* =============== VIEW: KEUANGAN (MATCHES 2ND SCREENSHOT) =============== */
+function viewKeuangan(){
+  const all = state.transaksi || [];
+  const totalDebit = getTotal('debit');
+  const totalKredit = getTotal('kredit');
+  const saldo = totalDebit - totalKredit;
+  const kreditBulanIni = getTotalBulanIni('kredit');
+  const debitBulanIni = getTotalBulanIni('debit');
+  const savingsRate = totalDebit > 0 ? pct(saldo / totalDebit * 100) : 'N/A';
+  const inc = growthBadge('debit'), exp = growthBadge('kredit');
+  const cashflow = debitBulanIni - kreditBulanIni;
+
+  const katTotals = {};
+  KATEGORI_KREDIT.forEach(k => katTotals[k] = getTotalKategori(k, 'kredit'));
+  const maxKat = Math.max(...Object.values(katTotals), 1);
+
+  const nDebit = all.filter(t=>t.jenis==='debit').length;
+  const nKredit = all.filter(t=>t.jenis==='kredit').length;
+
+  const group = (label, list) => '<optgroup label="' + label + '">' +
+    list.map(k => '<option value="' + k + '"' + (keuanganFilter.kategori===k?' selected':'') + '>' + k + '</option>').join('') + '</optgroup>';
+  const kategoriOptions = '<option value="all">Semua Kategori</option>' +
+    (keuanganFilter.jenis !== 'debit' ? group('Pengeluaran', KATEGORI_KREDIT) : '') +
+    (keuanganFilter.jenis !== 'kredit' ? group('Pemasukan', KATEGORI_DEBIT) : '');
+
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Transactions Activity Overview</h2>
+        <p>Track all your income and expenses in one place, categorized for better financial insights.</p>
+      </div>
+      <div class="page-actions">
+        <div class="search-pill">
+          <span>🔍</span>
+          <input type="text" id="keu-search" placeholder="Find transactions..." value="${esc(searchKeuanganQuery)}">
+        </div>
+        <button class="btn primary" data-action="add-tr">+ Tambah Transaksi</button>
+      </div>
+    </div>
+
+    <!-- 3 Stat Cards -->
+    <div class="keu-stats">
+      <div class="keu-stat">
+        <div>
+          <div class="ks-lbl">Total Income</div>
+          <div class="ks-val">${rp(totalDebit)}</div>
+          <div class="ks-sub">↑ ${nDebit} transaksi masuk</div>
+        </div>
+        <span class="badge ${inc.cls}" title="Bulan ini vs bulan lalu">${inc.txt}</span>
+      </div>
+
+      <div class="keu-stat">
+        <div>
+          <div class="ks-lbl">Total Expenses</div>
+          <div class="ks-val">${rp(totalKredit)}</div>
+          <div class="ks-sub">↓ ${nKredit} transaksi keluar</div>
+        </div>
+        <span class="badge ${exp.cls}" title="Bulan ini vs bulan lalu">${exp.txt}</span>
+      </div>
+
+      <div class="keu-stat">
+        <div>
+          <div class="ks-lbl">Net Balance <span class="muted">(Income - Expense)</span></div>
+          <div class="ks-val">${rp(saldo)}</div>
+          <div class="ks-sub">↗ Savings Rate: <b>${savingsRate}</b> of total income</div>
+        </div>
+        <span class="badge ${cashflow < 0 ? 'bad' : 'good'}" title="Arus kas bulan ini">${rp(cashflow)}</span>
+      </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="panel-card" style="margin-bottom:18px">
+      <div class="panel-head">
+        <div>
+          <h3>Pengeluaran per Kategori</h3>
+          <div class="muted">Total pengeluaran: ${rp(totalKredit)}</div>
+        </div>
+        <span class="badge warn">Bulan ini: ${rp(kreditBulanIni)}</span>
+      </div>
+      <div>
+        ${KATEGORI_KREDIT.map(k => {
+          const v = katTotals[k] || 0;
+          const w = maxKat > 0 ? (v / maxKat * 100) : 0;
+          const p = totalKredit > 0 ? (v / totalKredit * 100) : 0;
+          return '<div class="kat-row">' +
+            '<div class="kat-name">' + k + '</div>' +
+            '<div class="kat-bar-wrap"><div class="kat-bar" style="width:' + w + '%;background:' + WARNA_KAT[k] + '"></div></div>' +
+            '<div class="kat-val">' + rp(v) + '</div>' +
+            '<div class="kat-pct">' + pct(p) + '</div>' +
+          '</div>';
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Transactions Table (Bankio Dark Header) -->
+    <div class="table-card">
+      <div class="table-card-head">
+        <div>
+          <h3>Recent Transfer Activity</h3>
+          <div class="muted">Track all your income and expenses in one place, categorized for better financial insights.</div>
+        </div>
+        <span class="badge good" id="tr-count">${all.length} transaksi</span>
+      </div>
+
+      <div class="filter-row">
+        <label>Jenis Transaksi
+          <select id="f-jenis" onchange="setKeuanganFilter('jenis', this.value)">
+            <option value="all"${keuanganFilter.jenis==='all'?' selected':''}>Semua Jenis</option>
+            <option value="debit"${keuanganFilter.jenis==='debit'?' selected':''}>Pemasukan (Debit)</option>
+            <option value="kredit"${keuanganFilter.jenis==='kredit'?' selected':''}>Pengeluaran (Kredit)</option>
+          </select>
+        </label>
+        <label>Kategori
+          <select id="f-kategori" onchange="setKeuanganFilter('kategori', this.value)">${kategoriOptions}</select>
+        </label>
+        <label>&nbsp;
+          <button type="button" class="btn ghost" style="width:100%" onclick="resetKeuanganFilter()">Reset Filter</button>
+        </label>
+      </div>
+
+      <div class="table-dark-wrap" style="padding-top:14px">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Account / Kategori</th>
+              <th>Category</th>
+              <th class="num">Amount</th>
+              <th>Status</th>
+              <th>Export Data</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="keuangan-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer-bar">
+        <span>⇅ Tanggal terbaru, lalu nominal terbesar</span>
+        <button class="btn tiny" onclick="exportPDF()">Export Laporan PDF</button>
+      </div>
+    </div>
+  `;
+}
+
+function setKeuanganFilter(k, v){
+  keuanganFilter[k] = v;
+  if(k === 'jenis' && v !== 'all' && keuanganFilter.kategori !== 'all'){
+    const list = v === 'debit' ? KATEGORI_DEBIT : KATEGORI_KREDIT;
+    if(!list.includes(keuanganFilter.kategori)) keuanganFilter.kategori = 'all';
+  }
+  render();
+}
+function resetKeuanganFilter(){
+  keuanganFilter = { jenis:'all', kategori:'all' };
+  searchKeuanganQuery = '';
+  render();
+}
+function renderKeuanganTable(){
+  const tbody = document.getElementById('keuangan-table-body');
+  if(!tbody) return;
+  const all = state.transaksi || [];
+  const filtered = cariTransaksi(all.filter(t =>
+    (keuanganFilter.jenis === 'all' || t.jenis === keuanganFilter.jenis) &&
+    (keuanganFilter.kategori === 'all' || t.kategori === keuanganFilter.kategori)
+  ), searchKeuanganQuery.trim().toLowerCase());
+
+  const cnt = document.getElementById('tr-count');
+  if(cnt) cnt.textContent = filtered.length + ' dari ' + all.length + ' transaksi';
+
+  if(!filtered.length){
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:34px;color:var(--muted)">Tidak ada transaksi yang cocok dengan filter.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((t, idx) => {
+    const isDebit = t.jenis === 'debit';
+    const initials = (t.keterangan || 'TR').slice(0,2).toUpperCase();
+    const avatarClass = isDebit ? 'dark' : (idx % 2 === 0 ? 'mint' : 'red');
+    const badgeCls = isDebit ? 'good' : 'bad';
+    const statusTxt = isDebit ? 'Completed' : 'Expense';
+    return '<tr>' +
+      '<td style="white-space:nowrap"><div class="strong">' + formatTanggal(t.tanggal) + '</div></td>' +
+      '<td><div class="desc-cell">' +
+        '<div class="avatar-sm ' + avatarClass + '">' + esc(initials) + '</div>' +
+        '<div><div class="strong">' + esc(t.keterangan) + '</div><div class="muted">' + (isDebit ? 'Transfer Masuk' : 'Pembayaran') + '</div></div>' +
+      '</div></td>' +
+      '<td><div class="strong">Ransum Account</div><div class="muted">' + (isDebit ? 'Kas masuk' : 'Kas keluar') + '</div></td>' +
+      '<td>' + esc(t.kategori) + '</td>' +
+      '<td class="num strong" style="color:' + (isDebit ? 'var(--teal)' : 'var(--badge-red-tx)') + '">' + (isDebit ? '+' : '−') + ' ' + rp(t.nominal) + '</td>' +
+      '<td><span class="badge ' + badgeCls + '">' + statusTxt + '</span></td>' +
+      '<td><div class="export-mini">' +
+        '<button data-action="pdf-tr" data-id="' + esc(t.id) + '" title="PDF transaksi ini">↓ PDF</button>' +
+        '<button data-action="csv-tr" data-id="' + esc(t.id) + '" title="CSV transaksi ini">↓ CSV</button>' +
+      '</div></td>' +
+      '<td><div class="actions">' +
+        '<button class="icon-btn" data-action="edit-tr" data-id="' + t.id + '" title="Edit">✏️</button>' +
+        '<button class="icon-btn" data-action="del-tr" data-id="' + t.id + '" title="Hapus">🗑️</button>' +
+      '</div></td>' +
+    '</tr>';
+  }).join('');
+}
+
+/* =============== VIEW: PENGATURAN =============== */
+function viewPengaturan(){
+  const s = currentSession || getSession() || {};
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Security &amp; Settings</h2>
+        <p>Kelola akun, keamanan, dan asumsi perhitungan HPP</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn ghost" data-action="export-pdf">📄 PDF</button>
+        <button class="btn ghost" data-action="export-excel">📊 Excel</button>
+      </div>
+    </div>
+
+    <div class="set-grid">
+      <div class="set-card">
+        <h3>👤 Profil Akun</h3>
+        <p class="hint" style="margin-bottom:14px">Login sebagai <b>${esc(s.displayName || s.username)}</b> (${esc(s.role || 'Owner')}).</p>
+        <label>Nama Tampilan
+          <input type="text" id="prof-display" maxlength="50" value="${esc(s.displayName || '')}" placeholder="Nama Anda">
+        </label>
+        <button class="btn primary" data-action="save-profile">Simpan Profil</button>
+      </div>
+
+      <div class="set-card">
+        <h3>🔒 Ubah Password</h3>
+        <p class="hint" style="margin-bottom:14px">Ganti password secara berkala. Minimal 6 karakter.</p>
+        <label>Password Lama
+          <input type="password" id="pw-old" placeholder="••••••••">
+        </label>
+        <label>Password Baru
+          <input type="password" id="pw-new" placeholder="Minimal 6 karakter">
+        </label>
+        <label>Konfirmasi Password Baru
+          <input type="password" id="pw-confirm" placeholder="Ulangi password baru">
+        </label>
+        <button class="btn primary" data-action="change-password">Ubah Password</button>
+      </div>
+
+      <div class="set-card">
+        <h3>⚙️ Asumsi HPP</h3>
+        <label style="margin-top:12px">Overhead Operasional (%)
+          <input type="number" id="set-overhead" step="0.5" min="0" value="${state.settings.overheadPct}">
+        </label>
+        <p class="hint">Biaya di luar bahan baku: gas, listrik, air, tenaga kerja, sewa, penyusutan alat. Umumnya <b>8–15%</b>.</p>
+        <label>Target Food Cost (%)
+          <input type="number" id="set-target" step="1" min="1" value="${state.settings.targetFoodCost}">
+        </label>
+        <p class="hint">Persentase ideal biaya bahan baku terhadap harga jual. Standar cafe: <b>30–35%</b>.</p>
+        <button class="btn primary" data-action="save-settings">Simpan Asumsi</button>
+      </div>
+
+      <div class="set-card">
+        <h3>💾 Backup &amp; Data</h3>
+        <p class="hint" style="margin-top:8px;margin-bottom:14px">Simpan data ke file JSON atau reset ke contoh awal.</p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px">
+          <button class="btn ghost" data-action="export-json">⬇️ Export JSON</button>
+          <button class="btn ghost" data-action="import-json">⬆️ Import JSON</button>
+          <button class="btn danger" data-action="reset">🔄 Reset Data</button>
+          ${hasCorruptBackup() ? '<button class="btn ghost" data-action="export-corrupt">🧯 Unduh data rusak</button>' : ''}
+        </div>
+        <h3 style="font-size:14px">🚪 Keluar Akun</h3>
+        <p class="hint" style="margin-bottom:12px">Akhiri sesi login Anda.</p>
+        <button class="btn danger" data-action="logout">Keluar dari Akun</button>
+      </div>
+    </div>
+  `;
+}
+
+/* =============== EVENT DELEGATION =============== */
+document.getElementById('main').addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if(!el || !isAuthed()) return;
+  const id = el.dataset.id;
+  const actions = {
+    'add-bahan': () => openBahanModal(null),
+    'edit-bahan': () => openBahanModal(id),
+    'del-bahan': () => delBahan(id),
+    'add-menu': () => openMenuModal(null),
+    'edit-menu': () => openMenuModal(id),
+    'del-menu': () => delMenu(id),
+    'detail-menu': () => openDetailMenu(id),
+    'add-tr': () => openTransaksiModal(null),
+    'edit-tr': () => openTransaksiModal(id),
+    'del-tr': () => delTransaksi(id),
+    'pdf-tr': () => exportTransaksiPDF(id),
+    'csv-tr': () => exportTransaksiCSV(id),
+    'set-months': () => { recapMonths = parseInt(el.dataset.m, 10); render(); },
+    'save-settings': saveSettings,
+    'save-profile': saveProfile,
+    'change-password': changePassword,
+    'logout': handleLogout,
+    'export-pdf': () => exportPDF(),
+    'export-excel': exportExcel,
+    'export-json': exportJSON,
+    'export-corrupt': exportCorrupt,
+    'import-json': importJSON,
+    'reset': resetData,
+    'goto-keuangan': () => goPage('keuangan'),
+    'goto-menu': () => goPage('menu')
+  };
+  if(actions[el.dataset.action]) actions[el.dataset.action]();
+});
+document.getElementById('main').addEventListener('input', e => {
+  if(e.target.id === 'dash-search'){ dashboardQuery = e.target.value; renderDashboardResults(); }
+  if(e.target.id === 'keu-search'){ searchKeuanganQuery = e.target.value; renderKeuanganTable(); }
+});
+
+document.querySelectorAll('[data-global-action]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if(!isAuthed()) return;
+    const act = btn.dataset.globalAction;
+    if(act === 'search'){
+      if(currentPage !== 'dashboard' && currentPage !== 'keuangan') goPage('keuangan');
+      document.getElementById(currentPage === 'dashboard' ? 'dash-search' : 'keu-search').focus();
+    }
+    if(act === 'export-pdf') exportPDF();
+    if(act === 'export-excel') exportExcel();
+  });
+});
+
+/* =============== MODAL SYSTEM =============== */
+let modalOpener = null;
+/* title dan saveLabel diperlakukan sebagai teks biasa; body harus sudah di-escape oleh pemanggil.
+   onSave mengembalikan false bila validasi gagal. */
+function openModal({ title, body, onSave, saveLabel = 'Simpan', width }){
+  const root = document.getElementById('modalRoot');
+  if(!root.firstChild) modalOpener = document.activeElement;
+  root.innerHTML =
+    '<div class="modal-backdrop">' +
+      '<div class="modal" role="dialog" aria-modal="true" style="' + (width ? 'max-width:' + esc(width) : '') + '">' +
+        '<div class="modal-head">' +
+          '<h3></h3>' +
+          '<button type="button" class="icon-btn" data-close aria-label="Tutup">✕</button>' +
+        '</div>' +
+        '<div class="modal-body">' + body + '</div>' +
+        '<div class="modal-foot">' +
+          '<button type="button" class="btn ghost" data-close>Batal</button>' +
+          (onSave ? '<button type="button" class="btn primary" data-save></button>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  root.querySelector('.modal-head h3').textContent = title;
+  root.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
+  const backdrop = root.querySelector('.modal-backdrop');
+  let downOnBackdrop = false; // blok teks yang berakhir di luar modal tidak menutupnya
+  backdrop.onmousedown = ev => { downOnBackdrop = ev.target === backdrop; };
+  backdrop.onclick = ev => { if(downOnBackdrop && ev.target === backdrop) closeModal(); };
+  const saveBtn = root.querySelector('[data-save]');
+  if(saveBtn){
+    saveBtn.textContent = saveLabel;
+    saveBtn.onclick = () => {
+      if(saveBtn.disabled || !isAuthed()) return;
+      saveBtn.disabled = true;
+      if(onSave() === false) saveBtn.disabled = false;
+    };
+  }
+  root.querySelector('[data-close]').focus();
+  return root;
+}
+function closeModal(){
+  const root = document.getElementById('modalRoot');
+  if(!root.firstChild) return;
+  root.innerHTML = '';
+  if(modalOpener && modalOpener.isConnected) modalOpener.focus();
+}
+function invalid(msg){ toast(msg, 'bad'); return false; }
+
+document.addEventListener('keydown', e => {
+  const confirmBox = document.querySelector('#confirmRoot .modal');
+  const box = confirmBox || document.querySelector('#modalRoot .modal');
+  if(!box) return;
+  if(e.key === 'Escape'){
+    e.preventDefault();
+    if(confirmBox) closeConfirm(false); else closeModal();
+  } else if(e.key === 'Enter' && !confirmBox && e.target.tagName === 'INPUT' && !e.isComposing && !e.repeat){
+    e.preventDefault();
+    const save = box.querySelector('[data-save]');
+    if(save) save.click();
+  } else if(e.key === 'Tab'){
+    const items = Array.from(box.querySelectorAll('button,input,select')).filter(x => !x.disabled);
+    const first = items[0], last = items[items.length - 1];
+    if(!box.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+    else if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* =============== BAHAN MODAL =============== */
+function openBahanModal(id){
+  const b = id ? bahanById(id) : null;
+  const body =
+    '<label>Nama Bahan<input id="f-nama" maxlength="100" value="' + (b ? esc(b.nama) : '') + '" placeholder="cth: Biji Kopi Arabika"></label>' +
+    '<div class="row2">' +
+      '<label>Satuan Dasar<input id="f-satuan" maxlength="20" value="' + (b ? esc(b.satuan) : '') + '" placeholder="gram / ml / pcs"></label>' +
+      '<label>Isi per Kemasan<input id="f-isi" type="number" step="0.01" min="0" value="' + (b ? b.isi : '') + '" placeholder="1000"></label>' +
+    '</div>' +
+    '<label>Harga Beli per Kemasan (Rp)<input id="f-harga" type="number" step="1" min="0" value="' + (b ? b.hargaBeli : '') + '" placeholder="180000"></label>' +
+    '<p class="hint" id="hint-satuan">Harga per satuan akan muncul di sini.</p>';
+
+  const root = openModal({
+    title: b ? 'Edit Bahan Baku' : 'Tambah Bahan Baku',
+    body,
+    saveLabel: b ? 'Simpan Perubahan' : 'Tambah',
+    onSave: () => {
+      const nama   = root.querySelector('#f-nama').value.trim();
+      const satuan = root.querySelector('#f-satuan').value.trim() || 'unit';
+      const isi    = num(root.querySelector('#f-isi').value);
+      const hargaRaw = root.querySelector('#f-harga').value;
+      const harga  = num(hargaRaw);
+      if(!nama) return invalid('Nama bahan wajib diisi.');
+      if(!isNum(isi) || isi <= 0) return invalid('Isi kemasan harus lebih dari 0.');
+      if(hargaRaw === '' || !isNum(harga)) return invalid('Harga beli wajib diisi dan tidak boleh negatif.');
+      if(b){ Object.assign(b, { nama, satuan, isi, hargaBeli: harga }); }
+      else { state.bahan.push({ id: uid(), nama, satuan, isi, hargaBeli: harga }); }
+      save(); closeModal(); render();
+    }
+  });
+
+  const upd = () => {
+    const isi   = num(root.querySelector('#f-isi').value);
+    const harga = num(root.querySelector('#f-harga').value);
+    const sat   = root.querySelector('#f-satuan').value.trim() || 'unit';
+    root.querySelector('#hint-satuan').innerHTML = isi > 0
+      ? '➜ Harga per <b>1 ' + esc(sat) + '</b> = <b style="color:var(--teal)">' + rpUnit(harga / isi) + '</b>'
+      : 'Isi kemasan belum diisi.';
+  };
+  ['f-isi','f-harga','f-satuan'].forEach(i => root.querySelector('#' + i).addEventListener('input', upd));
+  upd();
+  root.querySelector('#f-nama').focus();
+}
+
+async function delBahan(id){
+  const b = bahanById(id);
+  if(!b) return;
+  const dipakai = state.menu.filter(m => m.resep.some(r => r.bahanId === id));
+  let msg = 'Hapus bahan "' + b.nama + '"?';
+  if(dipakai.length) msg += '\n\nDipakai di ' + dipakai.length + ' menu: ' + dipakai.map(m => m.nama).join(', ') +
+    '.\nMenu tersebut akan ditandai "bahan terhapus" sampai resepnya diperbaiki.';
+  if(!await confirmDialog(msg, 'Hapus')) return;
+  // Baris resep sengaja dipertahankan agar HPP yang tidak lengkap terlihat
+  state.menu.forEach(m => m.resep.forEach(r => { if(r.bahanId === id) r.nama = b.nama; }));
+  state.bahan = state.bahan.filter(x => x.id !== id);
+  save(); render();
+}
+
+/* =============== MENU MODAL =============== */
+function openMenuModal(id){
+  const m = id ? state.menu.find(x => x.id === id) : null;
+
+  if(state.bahan.length === 0){
+    openModal({
+      title: 'Belum Ada Bahan Baku',
+      body: '<p class="hint">Tambahkan bahan baku terlebih dahulu di menu <b>Bahan Baku</b>.</p>'
+    });
+    return;
+  }
+
+  const body =
+    '<div class="row2">' +
+      '<label>Nama Menu<input id="m-nama" maxlength="100" value="' + (m ? esc(m.nama) : '') + '" placeholder="cth: Kopi Susu Gula Aren"></label>' +
+      '<label>Kategori<input id="m-kat" maxlength="50" value="' + (m ? esc(m.kategori || '') : '') + '" placeholder="Kopi / Non-Kopi"></label>' +
+    '</div>' +
+    '<label>Harga Jual (Rp)<input id="m-harga" type="number" step="500" min="0" value="' + (m ? m.hargaJual : '') + '" placeholder="22000"></label>' +
+    '<div class="resep-head">' +
+      '<span>Resep / Komposisi</span>' +
+      '<button type="button" class="btn tiny" id="add-row">+ Tambah Bahan</button>' +
+    '</div>' +
+    '<div id="resep-rows"></div>' +
+    '<div class="total-box" id="total-box"></div>';
+
+  const root = openModal({
+    title: m ? 'Edit Menu' : 'Tambah Menu',
+    body,
+    saveLabel: m ? 'Simpan Perubahan' : 'Tambah Menu',
+    width: '620px',
+    onSave: () => {
+      const nama  = root.querySelector('#m-nama').value.trim();
+      const kat   = root.querySelector('#m-kat').value.trim() || 'Umum';
+      const harga = num(root.querySelector('#m-harga').value);
+      if(!nama) return invalid('Nama menu wajib diisi.');
+      if(!isNum(harga) || harga <= 0) return invalid('Harga jual harus lebih dari 0.');
+      const rows = Array.from(root.querySelectorAll('#resep-rows .resep-row'));
+      if(rows.some(r => !bahanById(r.querySelector('.r-bahan').value))) return invalid('Ganti atau hapus baris bahan yang sudah terhapus.');
+      if(rows.some(r => !(num(r.querySelector('.r-qty').value) > 0))) return invalid('Setiap baris resep harus berjumlah lebih dari 0. Isi atau hapus baris yang kosong.');
+      const resep = collectResep(root);
+      if(!resep.length) return invalid('Tambahkan minimal 1 bahan ke dalam resep.');
+      if(m){ Object.assign(m, { nama, kategori: kat, hargaJual: harga, resep }); }
+      else { state.menu.push({ id: uid(), nama, kategori: kat, hargaJual: harga, resep }); }
+      save(); closeModal(); render();
+    }
+  });
+
+  const rowsWrap = root.querySelector('#resep-rows');
+
+  function addRow(data){
+    if(!state.bahan.length) return;
+    const div = document.createElement('div');
+    div.className = 'resep-row';
+    let opts = state.bahan.map(b =>
+      '<option value="' + esc(b.id) + '"' + (data && data.bahanId === b.id ? ' selected' : '') + '>' + esc(b.nama) + '</option>'
+    ).join('');
+    if(data && !bahanById(data.bahanId)){
+      opts = '<option value="' + esc(data.bahanId) + '" selected>⚠ Terhapus: ' + esc(data.nama || data.bahanId) + '</option>' + opts;
+    }
+    div.innerHTML =
+      '<select class="r-bahan">' + opts + '</select>' +
+      '<input class="r-qty" type="number" step="0.01" min="0" value="' + (data ? esc(data.qty) : '') + '" placeholder="0" aria-label="Jumlah">' +
+      '<span class="r-unit"></span>' +
+      '<span class="r-sub">Rp 0</span>' +
+      '<button type="button" class="icon-btn r-del" title="Hapus baris">✕</button>';
+    rowsWrap.appendChild(div);
+
+    const sel = div.querySelector('.r-bahan');
+    const qty = div.querySelector('.r-qty');
+    const unit = div.querySelector('.r-unit');
+    const sub = div.querySelector('.r-sub');
+    const update = () => {
+      const b = bahanById(sel.value);
+      unit.textContent = b ? b.satuan : '';
+      const s = b ? hargaSatuan(b) * num(qty.value) : 0;
+      sub.textContent = rp(s);
+      updateTotal(root);
+    };
+    sel.addEventListener('change', update);
+    qty.addEventListener('input', update);
+    div.querySelector('.r-del').addEventListener('click', () => {
+      div.remove();
+      if(!rowsWrap.children.length) addRow(null);
+      updateTotal(root);
+    });
+    const b0 = bahanById(sel.value);
+    unit.textContent = b0 ? b0.satuan : '';
+  }
+
+  const initial = (m && m.resep && m.resep.length) ? m.resep : [null];
+  initial.forEach(r => addRow(r));
+  root.querySelector('#add-row').onclick = () => addRow(null);
+  root.querySelector('#m-harga').addEventListener('input', () => updateTotal(root));
+  updateTotal(root);
+  root.querySelector('#m-nama').focus();
+}
+
+function collectResep(root){
+  const out = [];
+  root.querySelectorAll('#resep-rows .resep-row').forEach(row => {
+    const bahanId = row.querySelector('.r-bahan').value;
+    const qty = num(row.querySelector('.r-qty').value);
+    if(bahanId && qty > 0) out.push({ bahanId, qty });
+  });
+  return out;
+}
+
+function updateTotal(root){
+  let hppBahan = 0;
+  root.querySelectorAll('#resep-rows .resep-row').forEach(row => {
+    const b = bahanById(row.querySelector('.r-bahan').value);
+    const qty = num(row.querySelector('.r-qty').value);
+    if(b) hppBahan += hargaSatuan(b) * qty;
+  });
+  const overheadPct = num(state.settings.overheadPct);
+  const overhead = hppBahan * overheadPct / 100;
+  const hpp = hppBahan + overhead;
+  const harga = num(root.querySelector('#m-harga').value);
+  const margin = harga - hpp;
+  const marginPct = harga > 0 ? margin / harga * 100 : 0;
+  const fc = harga > 0 ? hppBahan / harga * 100 : 0;
+  const target = num(state.settings.targetFoodCost);
+  const rekom = target > 0 ? hppBahan / (target / 100) : 0;
+
+  root.querySelector('#total-box').innerHTML =
+    '<div class="row"><span>Biaya Bahan Baku</span><b>' + rp(hppBahan) + '</b></div>' +
+    '<div class="row"><span>Overhead ' + overheadPct + '%</span><b>' + rp(overhead) + '</b></div>' +
+    '<div class="row big"><span>Total HPP</span><span>' + rp(hpp) + '</span></div>' +
+    '<div class="row"><span>Margin (harga ' + rp(harga) + ')</span>' +
+      '<b style="color:' + (margin >= 0 ? 'var(--teal)' : 'var(--badge-red-tx)') + '">' + rp(margin) + ' • ' + pct(marginPct) + '</b></div>' +
+    '<div class="row"><span>Food Cost</span>' +
+      '<b>' + pct(fc) + '</b></div>' +
+    '<div class="row"><span>Rekomendasi Harga Jual (FC ' + target + '%)</span>' +
+      '<b style="color:var(--teal)">' + rp(rekomendasiBulat(rekom)) + '</b></div>';
+}
+
+async function delMenu(id){
+  const m = state.menu.find(x => x.id === id);
+  if(!m || !await confirmDialog('Hapus menu "' + m.nama + '"?', 'Hapus')) return;
+  state.menu = state.menu.filter(x => x.id !== id);
+  save(); render();
+}
+
+/* =============== DETAIL MENU =============== */
+function openDetailMenu(id){
+  const m = state.menu.find(x => x.id === id);
+  if(!m) return;
+  const k = hitungMenu(m);
+  const st = statusMenu(k);
+  const rincian = k.rincian.map(r =>
+    '<div class="detail-line">' +
+      '<span>' + esc(r.nama) + ' <span class="muted">— ' + r.qty.toLocaleString('id-ID') + ' ' + esc(r.satuan) + ' × ' + rpUnit(r.hargaSatuan) + '</span></span>' +
+      '<b>' + rp(r.sub) + '</b>' +
+    '</div>').join('') || '<p class="hint">Belum ada komponen bahan.</p>';
+
+  const body =
+    '<div style="margin-bottom:16px">' +
+      '<span class="badge ' + st.cls + '">' + (k.valid ? 'Food Cost ' + pct(k.foodCostPct) + ' • ' : '') + st.txt + '</span>' +
+      '<span class="muted" style="margin-left:8px">' + esc(m.kategori || 'Umum') + '</span>' +
+    '</div>' +
+    (k.hilang.length ? '<p class="warn-text">HPP belum lengkap. Bahan terhapus: ' + esc(k.hilang.join(', ')) + '</p>' : '') +
+    rincian +
+    '<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px">' +
+      '<div class="detail-line"><span>Biaya Bahan Baku</span><b>' + rp(k.hppBahan) + '</b></div>' +
+      '<div class="detail-line"><span>Overhead (' + state.settings.overheadPct + '%)</span><b>' + rp(k.overhead) + '</b></div>' +
+      '<div class="detail-line" style="font-size:15px"><span><b>Total HPP</b></span><b>' + rp(k.hpp) + '</b></div>' +
+      '<div class="detail-line"><span>Harga Jual</span><b>' + rp(k.harga) + '</b></div>' +
+      '<div class="detail-line"><span>Margin per Porsi</span>' +
+        '<b style="color:' + (k.margin >= 0 ? 'var(--teal)' : 'var(--badge-red-tx)') + '">' + (k.valid ? rp(k.margin) + ' (' + pct(k.marginPct) + ')' : '—') + '</b></div>' +
+      '<div class="detail-line"><span>Rekomendasi Harga Jual</span>' +
+        '<b style="color:var(--teal)">' + (k.lengkap ? rp(rekomendasiBulat(k.rekomendasi)) : '—') + '</b></div>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:14px">Rekomendasi dihitung agar food cost berada di ' + state.settings.targetFoodCost + '%, dibulatkan ke atas per Rp 500.</p>';
+
+  openModal({ title: m.nama, body });
+}
+
+/* =============== TRANSAKSI MODAL =============== */
+function openTransaksiModal(id){
+  const t = id ? (state.transaksi||[]).find(x => x.id === id) : null;
+
+  const body =
+    '<div class="row2">' +
+      '<label>Tanggal<input id="t-tanggal" type="date" value="' + (t ? t.tanggal : today()) + '"></label>' +
+      '<label>Jenis Transaksi<select id="t-jenis">' +
+        '<option value="kredit"' + (t && t.jenis==='kredit' ? ' selected' : '') + '>Pengeluaran (Kredit)</option>' +
+        '<option value="debit"'  + (t && t.jenis==='debit'  ? ' selected' : '') + '>Pemasukan (Debit)</option>' +
+      '</select></label>' +
+    '</div>' +
+    '<label>Kategori<select id="t-kategori"></select></label>' +
+    '<label>Keterangan<input id="t-ket" maxlength="200" value="' + (t ? esc(t.keterangan) : '') + '" placeholder="cth: Pembelian biji kopi 1kg"></label>' +
+    '<label>Nominal (Rp)<input id="t-nominal" type="number" step="1000" min="0" value="' + (t ? t.nominal : '') + '" placeholder="180000"></label>' +
+    '<p class="hint" id="hint-tr">Pilih jenis transaksi — daftar kategori akan menyesuaikan.</p>';
+
+  const root = openModal({
+    title: t ? 'Edit Transaksi' : 'Tambah Transaksi',
+    body,
+    saveLabel: t ? 'Simpan Perubahan' : 'Tambah',
+    width: '560px',
+    onSave: () => {
+      const tanggal    = root.querySelector('#t-tanggal').value;
+      const jenis      = root.querySelector('#t-jenis').value;
+      const kategori   = root.querySelector('#t-kategori').value;
+      const keterangan = root.querySelector('#t-ket').value.trim();
+      const nominal    = num(root.querySelector('#t-nominal').value);
+      if(!isValidDate(tanggal)) return invalid('Tanggal belum diisi atau tidak valid.');
+      if(!keterangan) return invalid('Keterangan wajib diisi.');
+      if(!isNum(nominal) || nominal <= 0) return invalid('Nominal harus lebih dari 0.');
+      if(t){ Object.assign(t, {tanggal, jenis, kategori, keterangan, nominal}); }
+      else { state.transaksi.push({id:uid(), tanggal, jenis, kategori, keterangan, nominal}); }
+      save(); closeModal(); render();
+    }
+  });
+
+  const jenisSel = root.querySelector('#t-jenis');
+  const katSel = root.querySelector('#t-kategori');
+  const hintEl = root.querySelector('#hint-tr');
+
+  function fillKategori(){
+    const list = jenisSel.value === 'debit' ? KATEGORI_DEBIT : KATEGORI_KREDIT;
+    const currentVal = (t && list.includes(t.kategori)) ? t.kategori : list[0];
+    katSel.innerHTML = list.map(k =>
+      '<option value="' + k + '"' + (k===currentVal?' selected':'') + '>' + k + '</option>'
+    ).join('');
+    hintEl.innerHTML = jenisSel.value === 'debit'
+      ? '💵 Pemasukan: penjualan, modal, atau pendapatan lain.'
+      : '💸 Pengeluaran: bahan, operasional, inventaris, atau gaji crew.';
+  }
+  jenisSel.addEventListener('change', fillKategori);
+  fillKategori();
+  root.querySelector('#t-nominal').focus();
+}
+
+async function delTransaksi(id){
+  const t = state.transaksi.find(x => x.id === id);
+  if(!t || !await confirmDialog('Hapus transaksi "' + t.keterangan + '"?', 'Hapus')) return;
+  state.transaksi = state.transaksi.filter(x => x.id !== id);
+  save(); render();
+}
+
+/* =============== EXPORT PDF =============== */
+let printFrame = null, printBusy = false;
+function removePrintFrame(){
+  if(printFrame) printFrame.remove();
+  printFrame = null;
+}
+/* Iframe tidak dihapus dengan timer: baru dibuang setelah event afterprint atau pada ekspor berikutnya. */
+function exportPDF(html){
+  if(printBusy) return;
+  printBusy = true;
+  const gagal = e => {
+    printBusy = false;
+    removePrintFrame();
+    toast('Dialog cetak gagal dibuka (' + (e && e.message || 'tidak didukung') + '). Coba buka file ini di Chrome, Edge, Firefox, atau Safari.', 'bad');
+  };
+  try{
+    removePrintFrame();
+    printFrame = document.createElement('iframe');
+    printFrame.id = 'printFrame';
+    printFrame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+    document.body.appendChild(printFrame);
+    const win = printFrame.contentWindow;
+    win.document.open();
+    win.document.write(html || generatePrintHTML());
+    win.document.close();
+    setTimeout(() => {
+      try{
+        win.addEventListener('afterprint', () => setTimeout(removePrintFrame, 500), { once:true });
+        win.focus();
+        win.print();
+        printBusy = false;
+      }catch(e){ gagal(e); }
+    }, 300);
+  }catch(e){ gagal(e); }
+}
+function exportTransaksiPDF(id){
+  const t = state.transaksi.find(x => x.id === id);
+  if(!t) return;
+  const rows = [['Tanggal', formatTanggal(t.tanggal)], ['Keterangan', t.keterangan], ['Kategori', t.kategori],
+    ['Jenis', t.jenis === 'debit' ? 'Pemasukan' : 'Pengeluaran'], ['Nominal', rp(t.nominal)]];
+  exportPDF('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Transaksi Ransum Cafe ' + esc(t.tanggal) + '</title>' +
+    '<style>body{font-family:Inter,Arial,sans-serif;font-size:12px}h1{font-size:18px;color:#0d3b33}td{padding:6px 14px 6px 0;border-bottom:1px solid #e8ecea}</style></head><body>' +
+    '<h1>Ransum Cafe — Rincian Transaksi</h1><table>' + rows.map(r => '<tr><td>' + r[0] + '</td><td><b>' + esc(r[1]) + '</b></td></tr>').join('') +
+    '</table></body></html>');
+}
+
+function generatePrintHTML(){
+  const totalDebit  = getTotal('debit');
+  const totalKredit = getTotal('kredit');
+  const saldo = totalDebit - totalKredit;
+  const monthly = getMonthlyRecap(12);
+  const firstM = monthly[0], lastM = monthly[monthly.length - 1];
+  const rangeLabel = (firstM && lastM) ? (firstM.labelLong + ' – ' + lastM.labelLong) : '';
+  const trList = (state.transaksi||[]).slice().sort((a,b) => (b.tanggal||'').localeCompare(a.tanggal||''));
+  const katData = KATEGORI_KREDIT.map(k => ({
+    nama: k,
+    total: getTotalKategori(k, 'kredit'),
+    pct: totalKredit > 0 ? getTotalKategori(k, 'kredit') / totalKredit * 100 : 0
+  }));
+  const chartSvg = buildChartSVG(monthly, 820, 260);
+
+  const css =
+    '@page{size:A4;margin:12mm}' +
+    '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '*{box-sizing:border-box;margin:0;padding:0}' +
+    'body{font-family:Inter,Arial,sans-serif;color:#141716;font-size:11px;line-height:1.5}' +
+    '.head{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:12px;border-bottom:3px solid #0d3b33;margin-bottom:16px}' +
+    '.brand strong{display:block;font-size:19px;color:#0d3b33;margin-bottom:2px}' +
+    '.brand span{font-size:10px;color:#7c827f}' +
+    '.meta{text-align:right;font-size:10px;color:#7c827f}' +
+    'h2{font-size:13px;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid #0d3b33;color:#0d3b33}' +
+    '.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:14px}' +
+    '.box{border:1px solid #e8ecea;border-radius:8px;padding:9px 11px;background:#f6f7f6}' +
+    '.box .l{font-size:8.5px;text-transform:uppercase;letter-spacing:.4px;color:#7c827f;font-weight:700}' +
+    '.box .v{font-size:13px;font-weight:800;margin-top:3px}' +
+    'table{width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:8px}' +
+    'th{background:#111514;color:#fff;text-align:left;padding:6px 8px;font-size:9px;text-transform:uppercase;letter-spacing:.4px}' +
+    'td{padding:5px 8px;border-bottom:1px solid #f0f0f0}' +
+    '.num{text-align:right;font-variant-numeric:tabular-nums}' +
+    '.green{color:#0d3b33;font-weight:700}' +
+    '.red{color:#b93838;font-weight:700}' +
+    '.chart-wrap{margin:8px 0 12px;page-break-inside:avoid}' +
+    '.footer{margin-top:22px;text-align:center;font-size:9.5px;color:#7c827f;border-top:1px solid #e8ecea;padding-top:10px}' +
+    '.avoid{page-break-inside:avoid}';
+
+  const trRows = trList.map(t =>
+    '<tr>' +
+      '<td>' + formatTanggal(t.tanggal) + '</td>' +
+      '<td>' + esc(t.keterangan) + '</td>' +
+      '<td>' + esc(t.kategori) + '</td>' +
+      '<td>' + (t.jenis === 'debit' ? '↑ Masuk' : '↓ Keluar') + '</td>' +
+      '<td class="num ' + (t.jenis==='debit'?'green':'red') + '">' + (t.jenis==='debit'?'+':'−') + ' ' + rp(t.nominal) + '</td>' +
+    '</tr>').join('');
+
+  const monthlyRows = monthly.map(m =>
+    '<tr>' +
+      '<td><b>' + esc(m.labelLong) + '</b></td>' +
+      '<td class="num green">' + rp(m.debit) + '</td>' +
+      '<td class="num red">' + rp(m.kredit) + '</td>' +
+      '<td class="num" style="font-weight:700">' + rp(m.saldo) + '</td>' +
+    '</tr>').join('');
+
+  const katRows = katData.map(d =>
+    '<tr>' +
+      '<td>' + esc(d.nama) + '</td>' +
+      '<td class="num" style="font-weight:700">' + rp(d.total) + '</td>' +
+      '<td class="num">' + pct(d.pct) + '</td>' +
+    '</tr>').join('');
+
+  const menuRows = state.menu.map(m => {
+    const k = hitungMenu(m);
+    return '<tr>' +
+      '<td><b>' + esc(m.nama) + '</b></td>' +
+      '<td>' + esc(m.kategori || 'Umum') + '</td>' +
+      '<td class="num">' + rp(k.hpp) + (k.lengkap ? '' : ' ⚠') + '</td>' +
+      '<td class="num">' + rp(k.harga) + '</td>' +
+      '<td class="num green">' + (k.valid ? rp(k.margin) : '—') + '</td>' +
+      '<td class="num">' + (k.valid ? pct(k.foodCostPct) : esc(statusMenu(k).txt)) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  const userLine = (currentSession || getSession() || {});
+  const printedBy = (userLine.displayName || userLine.username || 'Admin');
+
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Laporan Ransum Cafe ' + today() + '</title>' +
+    '<style>' + css + '</style></head><body>' +
+    '<div class="head">' +
+      '<div class="brand"><strong>☕ Ransum Cafe</strong><span>Laporan Keuangan &amp; HPP</span></div>' +
+      '<div class="meta">Dicetak oleh: <b>' + esc(printedBy) + '</b><br>' +
+        new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) + ' • ' +
+        new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) +
+      '</div>' +
+    '</div>' +
+    '<div class="grid">' +
+      '<div class="box"><div class="l">Total Pemasukan</div><div class="v">' + rp(totalDebit) + '</div></div>' +
+      '<div class="box"><div class="l">Total Pengeluaran</div><div class="v">' + rp(totalKredit) + '</div></div>' +
+      '<div class="box"><div class="l">Saldo</div><div class="v">' + rp(saldo) + '</div></div>' +
+      '<div class="box"><div class="l">Jumlah Transaksi</div><div class="v">' + (state.transaksi||[]).length + '</div></div>' +
+    '</div>' +
+    '<h2>Rekap Bulanan — ' + rangeLabel + '</h2>' +
+    '<div class="chart-wrap">' + chartSvg + '</div>' +
+    '<table class="avoid"><thead><tr><th>Bulan</th><th class="num">Pemasukan</th><th class="num">Pengeluaran</th><th class="num">Saldo</th></tr></thead>' +
+      '<tbody>' + monthlyRows + '</tbody></table>' +
+    '<h2>Pengeluaran per Kategori</h2>' +
+    '<table class="avoid"><thead><tr><th>Kategori</th><th class="num">Total</th><th class="num">%</th></tr></thead>' +
+      '<tbody>' + katRows + '</tbody></table>' +
+    '<h2>Riwayat Transaksi</h2>' +
+    '<table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th class="num">Nominal</th></tr></thead>' +
+      '<tbody>' + trRows + '</tbody></table>' +
+    '<h2>Daftar Menu &amp; HPP</h2>' +
+    '<table class="avoid"><thead><tr><th>Menu</th><th>Kategori</th><th class="num">HPP</th><th class="num">Harga Jual</th><th class="num">Margin</th><th class="num">Food Cost</th></tr></thead>' +
+      '<tbody>' + menuRows + '</tbody></table>' +
+    '<div class="footer">Ransum Cafe • Laporan dibuat otomatis oleh Dashboard HPP &amp; Keuangan</div>' +
+    '</body></html>';
+}
+
+/* =============== EXPORT EXCEL =============== */
+function downloadFile(content, type, name){
+  try{
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }catch(e){ toast('Gagal membuat file: ' + e.message, 'bad'); }
+}
+function exportTransaksiCSV(id){
+  const t = state.transaksi.find(x => x.id === id);
+  if(!t) return;
+  // awalan ' mencegah teks dibaca sebagai rumus oleh spreadsheet
+  const cell = v => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
+  downloadFile('\ufeff' + [['Tanggal','Keterangan','Kategori','Jenis','Nominal'],
+    [t.tanggal, t.keterangan, t.kategori, t.jenis === 'debit' ? 'Pemasukan' : 'Pengeluaran', t.nominal]]
+    .map(r => r.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8', 'transaksi-' + t.tanggal + '.csv');
+}
+function exportExcel(){
+  const xml = generateExcelXML();
+  downloadFile('\ufeff' + xml, 'application/vnd.ms-excel;charset=utf-8', 'ransum-cafe-' + today() + '.xls');
+}
+
+function generateExcelXML(){
+  const escX = s => String(s ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uD800-\uDFFF\uFFFE\uFFFF]/gu, '').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
+  const cellStr = v => '<Cell><Data ss:Type="String">' + escX(v) + '</Data></Cell>';
+  const cellNum = v => '<Cell><Data ss:Type="Number">' + (num(v)) + '</Data></Cell>';
+  const row     = cells => '<Row>' + cells.join('') + '</Row>';
+  const sheet   = (name, rowsArr) => '<Worksheet ss:Name="' + escX(name) + '"><Table>' + rowsArr.join('') + '</Table></Worksheet>';
+
+  const totalDebit = getTotal('debit');
+  const totalKredit = getTotal('kredit');
+  const saldo = totalDebit - totalKredit;
+  const monthly = getMonthlyRecap(12);
+  const trList = (state.transaksi||[]).slice().sort((a,b) => (b.tanggal||'').localeCompare(a.tanggal||''));
+  const s = currentSession || getSession() || {};
+
+  const s1 = sheet('Ringkasan', [
+    row([cellStr('RANSUM CAFE — LAPORAN KEUANGAN & HPP')]),
+    row([cellStr('Tanggal Export'), cellStr(today())]),
+    row([cellStr('Diekspor oleh'), cellStr(s.displayName || s.username || 'Admin')]),
+    row([cellStr('')]),
+    row([cellStr('Total Pemasukan'),   cellNum(totalDebit)]),
+    row([cellStr('Total Pengeluaran'), cellNum(totalKredit)]),
+    row([cellStr('Saldo'),             cellNum(saldo)]),
+    row([cellStr('Jumlah Transaksi'),  cellNum((state.transaksi||[]).length)]),
+    row([cellStr('Jumlah Menu'),       cellNum(state.menu.length)]),
+    row([cellStr('Jumlah Bahan'),      cellNum(state.bahan.length)])
+  ]);
+
+  const s2 = sheet('Rekap 12 Bulan', [
+    row([cellStr('Bulan'), cellStr('Pemasukan'), cellStr('Pengeluaran'), cellStr('Saldo')]),
+    ...monthly.map(m => row([cellStr(m.labelLong), cellNum(m.debit), cellNum(m.kredit), cellNum(m.saldo)]))
+  ]);
+
+  const s3 = sheet('Transaksi', [
+    row([cellStr('Tanggal'), cellStr('Keterangan'), cellStr('Kategori'), cellStr('Jenis'), cellStr('Nominal')]),
+    ...trList.map(t => row([
+      cellStr(t.tanggal), cellStr(t.keterangan), cellStr(t.kategori),
+      cellStr(t.jenis === 'debit' ? 'Pemasukan' : 'Pengeluaran'),
+      cellNum(t.jenis === 'debit' ? num(t.nominal) : -num(t.nominal))
+    ]))
+  ]);
+
+  const s4 = sheet('Kategori Pengeluaran', [
+    row([cellStr('Kategori'), cellStr('Total'), cellStr('Persentase (%)')]),
+    ...KATEGORI_KREDIT.map(k => {
+      const v = getTotalKategori(k, 'kredit');
+      const p = totalKredit > 0 ? v / totalKredit * 100 : 0;
+      return row([cellStr(k), cellNum(v), cellNum(p.toFixed(2))]);
+    })
+  ]);
+
+  const s5 = sheet('Menu HPP', [
+    row([cellStr('Menu'), cellStr('Kategori'), cellStr('HPP Bahan'), cellStr('HPP Total'),
+         cellStr('Harga Jual'), cellStr('Margin'), cellStr('Margin (%)'), cellStr('Food Cost (%)'), cellStr('Status')]),
+    ...state.menu.map(m => {
+      const k = hitungMenu(m);
+      return row([
+        cellStr(m.nama), cellStr(m.kategori || 'Umum'),
+        cellNum(k.hppBahan), cellNum(k.hpp), cellNum(k.harga),
+        ...(k.valid ? [cellNum(k.margin), cellNum(k.marginPct.toFixed(2)), cellNum(k.foodCostPct.toFixed(2))]
+                    : [cellStr(''), cellStr(''), cellStr('')]),
+        cellStr(statusMenu(k).txt)
+      ]);
+    })
+  ]);
+
+  const s6 = sheet('Bahan Baku', [
+    row([cellStr('Nama'), cellStr('Satuan'), cellStr('Harga Beli'), cellStr('Isi Kemasan'), cellStr('Harga / Satuan')]),
+    ...state.bahan.map(b => row([
+      cellStr(b.nama), cellStr(b.satuan), cellNum(b.hargaBeli), cellNum(b.isi), cellNum(hargaSatuan(b))
+    ]))
+  ]);
+
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<?mso-application progid="Excel.Sheet"?>\n' +
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
+      'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+      s1 + s2 + s3 + s4 + s5 + s6 +
+    '</Workbook>';
+}
+
+/* =============== SETTINGS / PROFILE =============== */
+function saveSettings(){
+  const ov = document.getElementById('set-overhead');
+  const tg = document.getElementById('set-target');
+  if(!ov || !tg) return;
+  const o = num(ov.value), t = num(tg.value);
+  if(ov.value === '' || o < 0 || o > 1000) return invalid('Overhead harus diisi, antara 0 dan 1000%.');
+  if(tg.value === '' || t <= 0 || t > 100) return invalid('Target food cost harus di atas 0 sampai 100%.');
+  state.settings.overheadPct = o;
+  state.settings.targetFoodCost = t;
+  if(save()) toast('Pengaturan tersimpan.');
+  render();
+}
+
+function saveProfile(){
+  const el = document.getElementById('prof-display');
+  if(!el || !currentSession) return;
+  const name = el.value.trim();
+  if(!name) return invalid('Nama tampilan tidak boleh kosong.');
+  if(!updateUser(currentSession.username, { displayName: name })) return invalid('User tidak ditemukan.');
+  currentSession = Object.assign({}, currentSession, { displayName: name });
+  try{ localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession)); }catch(e){}
+  render();
+  toast('Profil diperbarui.');
+}
+
+function exportJSON(){
+  downloadFile(JSON.stringify(state, null, 2), 'application/json', 'ransum-cafe-' + today() + '.json');
+}
+function hasCorruptBackup(){
+  try{ return localStorage.getItem(CORRUPT_KEY) !== null; }catch(e){ return false; }
+}
+function exportCorrupt(){
+  downloadFile(localStorage.getItem(CORRUPT_KEY) || '', 'application/json', 'ransum-cafe-data-rusak.json');
+}
+
+async function applyImport(text){
+  let result;
+  try{ result = validateData(JSON.parse(text.replace(/^\ufeff/, ''))); }
+  catch(err){ return invalid('Gagal import: file bukan JSON yang valid.'); }
+  if(result.errors.length){
+    const more = result.errors.length > 3 ? ' (+' + (result.errors.length - 3) + ' masalah lain)' : '';
+    return invalid('Import dibatalkan, data lama tidak diubah. ' + result.errors.slice(0,3).join(' ') + more);
+  }
+  const d = result.data;
+  const ids = new Set(d.bahan.map(b => b.id));
+  const rusak = d.menu.filter(m => m.resep.some(r => !ids.has(r.bahanId))).length;
+  const ok = await confirmDialog('Ganti semua data dengan isi file?\n\n' + d.bahan.length + ' bahan, ' + d.menu.length + ' menu, ' +
+    d.transaksi.length + ' transaksi.' + (rusak ? '\n⚠ ' + rusak + ' menu merujuk bahan yang tidak ada.' : ''), 'Ganti data');
+  if(!ok || !isAuthed()) return false;
+  state = d;
+  if(save()) toast('Data berhasil diimport.');
+  render();
+  return true;
+}
+function importJSON(){
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const file = inp.files[0];
+    if(!file) return;
+    if(file.size > 5 * 1024 * 1024) return invalid('File terlalu besar (maksimal 5 MB).');
+    const reader = new FileReader();
+    reader.onload = () => applyImport(String(reader.result));
+    reader.onerror = () => invalid('File tidak bisa dibaca.');
+    reader.readAsText(file);
+  };
+  inp.click();
+}
+
+async function resetData(){
+  if(!await confirmDialog('Semua data akan diganti dengan contoh awal. Lanjutkan?', 'Reset data')) return;
+  state = freshSeed();
+  save(); render();
+}
+
+/* Sinkron antar-tab agar tab lama tidak menimpa data yang lebih baru. */
+window.addEventListener('storage', e => {
+  if(e.key === LS_KEY && currentSession){
+    state = load();
+    closeConfirm(false); closeModal(); render();
+    toast('Data diperbarui dari tab lain.');
+  }
+  if(e.key === SESSION_KEY && !e.newValue && currentSession){
+    currentSession = null;
+    showLoginScreen();
+  }
+});
+
+/* =============== INIT =============== */
+(async function init(){
+  const pwToggle = document.getElementById('pwToggle');
+  if(pwToggle){
+    pwToggle.addEventListener('click', () => {
+      const inp = document.getElementById('login-pass');
+      if(!inp) return;
+      if(inp.type === 'password'){ inp.type = 'text'; pwToggle.textContent = '🙈'; }
+      else { inp.type = 'password'; pwToggle.textContent = '👁️'; }
+    });
+  }
+
+  const form = document.getElementById('loginForm');
+  if(form) form.addEventListener('submit', handleLogin);
+
+  const lg = document.getElementById('logoutBtn');
+  if(lg) lg.addEventListener('click', handleLogout);
+
+  await ensureDefaultUser();
+
+  const session = getSession();
+  if(session){
+    currentSession = session;
+    startApp();
+  } else {
+    showLoginScreen();
+  }
+
+  setInterval(() => {
+    if(currentSession && !isAuthed()){
+      clearSession();
+      currentSession = null;
+      showLoginScreen();
+      toast('Sesi Anda telah berakhir. Silakan login kembali.', 'bad');
+    }
+  }, 60000);
+})();
+</script>
+</body>
+</html>
